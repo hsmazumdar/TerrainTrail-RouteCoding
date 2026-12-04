@@ -67,7 +67,7 @@ def make_segment(cv, voc: Vocab, nodes, edges, tokens, acc, i, j, check_level, p
     else:
         vec, target, toks, vbits = None, None, tokens[i:j], 0
     bits_dec, pieces = voc.parse(toks)
-    if nav.CODER == "model" and nav.RANKER is not None:
+    if nav.CODER == "model":          # with no ranker, route_bits_* give the uniform log2(k) per fork (E12)
         bits_dec = (route_bits_goal(cv, nodes, edges, start_in, i, j, target) if base == "goal"
                     else route_bits_local(cv, nodes, edges, start_in, i, j))
         pieces = [(t,) for t in toks]
@@ -77,7 +77,8 @@ def make_segment(cv, voc: Vocab, nodes, edges, tokens, acc, i, j, check_level, p
         nav.SEGCODE.use_patterns = nav.SEG_CODE == "len+pat" and base != "goal"   # book learned on local segments
         seg_bits, _how = nav.SEGCODE.segment_bits(toks, bits_dec)
     bits = flag + vbits + seg_bits + check_bits(check_level)
-    return Segment(toks, pieces, bits, i, j, sig, acc[j] - acc[i], vec, target, _how)
+    items = nav.trace_items(cv, [(nodes[k], edges[k]) for k in range(i, j)], seg_in, None, 2) if check_level == 2 else None
+    return Segment(toks, pieces, bits, i, j, sig, acc[j] - acc[i], vec, target, _how, items)
 
 
 LOST_PENALTY = 1.0     # a false accept (robot carries on from a wrong node) is charged this many route energies

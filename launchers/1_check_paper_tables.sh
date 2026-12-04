@@ -6,4 +6,4 @@
 echo
 echo "=== Rebuild the paper's tables from the published results (under 1 minute) ==="
 echo
-if "$PY" make_tables.py data/results_v3; then echo; echo "Finished. Output: data/results_v3/tables/Table*.csv"; else echo; echo "FAILED - see the messages above."; exit 1; fi
+if "$PY" make_tables.py data/results_v3 data/results_v4; then echo; echo "Finished. Output: data/results_v3/tables/ and data/results_v4/tables/"; else echo; echo "FAILED - see the messages above."; exit 1; fi

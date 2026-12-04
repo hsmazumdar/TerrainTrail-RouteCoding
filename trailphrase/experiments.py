@@ -52,11 +52,13 @@ class Config:
     check_level: int = 2            # final checkpoint check: checksum of the robot's own trace (decisions + stretches)
     check_hash_bits: int = 6
     sweep_pairs: int = 10           # pairs per test canvas in the sensitivity sweeps (E6-E8)
+    feats: str = "local"            # branch features of the ranker: 'local' (sensed at the fork; v4) or 'full' (v3)
+    e11_pairs: int = 30             # E11 pairs per test canvas
 
     @staticmethod
     def pilot(out="results_pilot"):
         return Config(out=out, sizes=(128,), per_family=3, pairs=6, rel_pairs=3, seeds=4, sim_M=10,
-                      train_routes=25, jobs=2, sweep_pairs=2)
+                      train_routes=25, jobs=2, sweep_pairs=2, e11_pairs=4)
 
 
 def split(cfg: Config):
@@ -146,11 +148,14 @@ def train_prior(cfg: Config, size: int, families=None, tag: str = "", log=print)
     rng = random.Random(7)
     cvs = load_canvases(cfg, size, "train", families)
     nav.set_ranker(None)
+    from . import ranker as _rkmod
+    _rkmod.FEATS = cfg.feats
     rk = Ranker.fit(training_samples(cvs, cfg.train_routes, rng))
     nav.set_ranker(rk)
     loc, gol = corpora(cvs, cfg.train_routes, random.Random(8))
     voc = {"local": {V: learn_vocab(loc, V) for V in V_LIST}, "goal": {V: learn_vocab(gol, V) for V in V_LIST}}
-    d = {"ranker": rk.to_json(), "vocab": {m: {str(V): v.to_json() for V, v in dd.items()} for m, dd in voc.items()}}
+    d = {"ranker": rk.to_json(), "feats": cfg.feats,
+         "vocab": {m: {str(V): v.to_json() for V, v in dd.items()} for m, dd in voc.items()}}
     tmp = path + ".partial"
     json.dump(d, open(tmp, "w"))
     # Segment level: run the guide's optimiser on training routes (separator coding), learn length + pattern codes.
@@ -202,6 +207,8 @@ def _segment_corpus(args):
 
 def load_prior(path):
     d = json.load(open(path))
+    from . import ranker as _rkmod
+    _rkmod.FEATS = d.get("feats", "full")
     rk = Ranker.from_json(d["ranker"])
     voc = {m: {int(V): Vocab.from_json(s) for V, s in dd.items()} for m, dd in d["vocab"].items()}
     nav.set_segcode(SegmentCode.from_json(d["segcode"]) if "segcode" in d else None)
@@ -428,6 +435,176 @@ def _e4_canvas(args):
     return rows
 
 
+# ----------------------------------------------------------------------------- v4 experiments (review response)
+def _decision_probs(cv, node, ein, outs):
+    from .ranker import branch_features
+    k = len(outs)
+    if nav.RANKER is None:
+        return [1.0 / k] * k
+    p = nav.RANKER.probs(branch_features(cv, node, ein, outs, None), False)
+    return [(1 - nav.P_FLOOR) * float(x) + nav.P_FLOOR / k for x in p]
+
+
+def _length_model():
+    from .hierarchy import MAX_M
+    sc = nav.SEGCODE
+    w = [2.0 ** -sc.len_bits.get(m, 30.0) for m in range(1, MAX_M + 1)] + [2.0 ** -sc.len_bits[0]]
+    t = sum(w)
+    return [x / t for x in w]
+
+
+def _e11_canvas(args):
+    """E11: real arithmetic-coded bits (coder reset at each checkpoint, termination counted) against the ideal
+    -log2 p, for the same plans; every codeword is decoded again and checked."""
+    from .coder import code_segment, decode_segment
+    from .hierarchy import MAX_M, elias_gamma_bits
+    cv, n_pairs, seed = args
+    voc = _W["voc"]
+    rng = random.Random(seed)
+    rows = []
+    lm = _length_model()
+    for pi, (s, g, sin, (nodes, edges, cost)) in enumerate(sample_pairs(cv, n_pairs, rng)):
+        pl = plan(cv, s, g, sin, voc["local"][64], M=4, rng=random.Random(seed + pi), prior="local")
+        for scheme in ("single", "equal:3", "every"):
+            ins = choose(pl, scheme, 0.0, cv=cv, voc=voc["local"][64])
+            real = ideal = 0.0
+            ok = True
+            for sg in ins.segments:
+                i, j = sg.start_idx, sg.end_idx
+                m = j - i
+                models, syms, extra = [lm], [min(m, MAX_M + 1) - 1], 0.0
+                if m > MAX_M:
+                    extra = elias_gamma_bits(m - MAX_M)
+                ein = pl.edges[i - 1] if i > 0 else sin
+                for t in range(i, j):
+                    outs = nav.outgoing(cv, pl.nodes[t], ein)
+                    if len(outs) >= 2:
+                        models.append(_decision_probs(cv, pl.nodes[t], ein, outs))
+                        syms.append([o[0] for o in outs].index(pl.edges[t]))
+                    ein = pl.edges[t]
+                bits, idl = code_segment(models, syms)
+                ok &= decode_segment(bits, models) == syms
+                real += len(bits) + extra + nav.check_bits()
+                ideal += idl + extra + nav.check_bits()
+            rows.append({"canvas": cv.name, "family": cv.family, "size": cv.n, "pair": pi, "scheme": scheme,
+                         "segments": len(ins.segments), "forks": len(edges), "bits_real": real, "bits_ideal": ideal,
+                         "roundtrip_ok": int(ok)})
+    return rows
+
+
+def _cond_core(cv, n_pairs, n_seeds, M, seed, schemes, conds, label_keys):
+    """Reliability under a list of robot conditions; each cond is a dict of RobotParams fields plus optional
+    'hash_bits'. Collects q (identical-record share of wrong arrivals) and needless rejections of the right node."""
+    voc = _W["voc"]
+    rng = random.Random(seed)
+    rows = []
+    saved = nav.CHECK_HASH_BITS, nav.LEN_BASE
+    try:
+        for pi, (s, g, sin, (nodes, edges, cost)) in enumerate(sample_pairs(cv, n_pairs, rng)):
+            plans = {}
+            for cond in conds:
+                c = dict(cond)
+                key = (c.pop("hash_bits", saved[0]), c.pop("bin", saved[1]))
+                nav.CHECK_HASH_BITS, nav.LEN_BASE = key
+                if key not in plans:       # the guide's checksums depend on k and on the length bins
+                    plans[key] = plan(cv, s, g, sin, voc["local"][64], M=M, rng=random.Random(seed + pi), prior="local")
+                pl = plans[key]
+                c.setdefault("p_slip", 0.05)
+                c.setdefault("p_miss", 0.05)
+                rp = RobotParams(**c)
+                for scheme, beta in schemes:
+                    ins = choose(pl, scheme, beta, cv=cv, voc=voc["local"][64])
+                    true_nodes = [pl.nodes[sg.end_idx] for sg in ins.segments]
+                    st = {}
+                    eps = [decode(cv, ins.segments, s, sin, g, rp, random.Random(1000 * pi + k), true_nodes, st)
+                           for k in range(n_seeds)]
+                    row = {"canvas": cv.name, "family": cv.family, "size": cv.n, "pair": pi, "scheme": scheme,
+                           "beta": beta, "hash_bits": nav.CHECK_HASH_BITS, "bin": nav.LEN_BASE, "bits": ins.bits,
+                           "segments": len(ins.segments), **{k: cond.get(k, 0) for k in label_keys},
+                           "p_slip": rp.p_slip, "p_miss": rp.p_miss, **_walk_stats(eps, cost)}
+                    for k in ("wrong_arrivals", "wrong_same_record", "wrong_accepted", "right_arrivals",
+                              "right_rejected", "back_lost", "checks", "candidates"):
+                        row[k] = st.get(k, 0)
+                    rows.append(row)
+    finally:
+        nav.CHECK_HASH_BITS, nav.LEN_BASE = saved
+    return rows
+
+
+E13_CONDS = ([{"len_noise": ln, "tolerant": tol} for ln in (0.0, 0.02, 0.05, 0.10, 0.15, 0.20) for tol in (False, True)]
+             + [{"len_noise": 0.05, "grade_noise": gn, "tolerant": tol} for gn in (0.02, 0.05) for tol in (False, True)]
+             + [{"len_noise": 0.0, "hash_bits": k} for k in (3, 4, 8, 12)]
+             + [{"len_noise": ln, "bin": bw, "tolerant": True} for bw in (1.3, 1.6, 2.0) for ln in (0.0, 0.05, 0.10, 0.20)])
+
+
+def _e13_canvas(args):
+    """E13: the robot's own sensing errors - stretch length measured with relative error 0-20 %, grade misread -
+    with the exact and the tolerant check; and the checksum length at perfect sensing (to fit q + (1-q) 2^-k)."""
+    cv, n_pairs, n_seeds, M, seed = args
+    return _cond_core(cv, n_pairs, n_seeds, M, seed, [("equal:3", 0.0), ("opt", 4.0)], E13_CONDS,
+                      ("len_noise", "grade_noise", "tolerant"))
+
+
+E14_CONDS = [{"burst": b, "back_err": be} for b in (0.0, 0.7, 0.9) for be in (0.0, 0.02, 0.05)]
+
+
+def _e14_canvas(args):
+    """E14: clustered errors (two-state burst process, same mean error rate) and errors while walking back."""
+    cv, n_pairs, n_seeds, M, seed = args
+    return _cond_core(cv, n_pairs, n_seeds, M, seed, [("equal:3", 0.0), ("every", 0.0), ("opt", 4.0)], E14_CONDS,
+                      ("burst", "back_err"))
+
+
+def _e12_canvas(args):
+    """E12: is the learned ranker needed? Uniform turn coding (fixed default branch order, log2 k bits per fork)
+    with the same segments and trace checksum, against the learned ranker, same pairs and noise."""
+    cv, n_pairs, n_seeds, M, seed = args
+    rows = []
+    saved = nav.RANKER
+    schemes = [("single", 0.0), ("equal:3", 0.0), ("every", 0.0), ("opt", 4.0)]
+    noise = [(0.0, 0.0, 0.0), (0.05, 0.05, 0.0), (0.10, 0.10, 0.0)]
+    try:
+        for coder in ("learned", "uniform"):
+            nav.set_ranker(saved if coder == "learned" else None)
+            rows += _rel_core(cv, n_pairs, n_seeds, M, seed, ("local",), schemes, noise, extra={"coder": coder})
+    finally:
+        nav.set_ranker(saved)
+    return rows
+
+
+E15_NETS = [("tree-like (v3)", 60, 0), ("with loops", 60, 24), ("dense, with loops", 30, 24)]
+
+
+def _e15_canvas(args):
+    """E15: other network shapes on the same test terrains - loop-closing connectors and denser drainage lines.
+    The prior is the one trained on the standard networks (a transfer test)."""
+    from . import terrain
+    fam, seed_c, n, thr, name, n_pairs, n_seeds, M, seed = args
+    voc = _W["voc"]
+    rows = []
+    for label, fa, loops in E15_NETS:
+        terrain.FLOW_AREA, terrain.LOOPS = fa, loops
+        try:
+            cv = generate_canvas(fam, seed_c, n=n, thresholds=thr, name=f"{name}-{label}")
+        finally:
+            terrain.FLOW_AREA, terrain.LOOPS = 60, 0
+        forks = sum(1 for k in cv.node_kind if k == "fork")
+        cycles = len(cv.edges) - len(cv.node_kind) + 1
+        info = {"network": label, "forks_canvas": forks, "cycles": cycles}
+        rng = random.Random(seed)
+        for pi, (s, g, sin, (nodes, edges, cost)) in enumerate(sample_pairs(cv, n_pairs, rng)):
+            row = {"canvas": cv.name, "family": fam, "size": n, "pair": pi, "kind": "bits", **info,
+                   "forks": len(edges), "proposed": nav.route_bits_local(cv, nodes, edges, sin),
+                   "uniform": sum(math.log2(max(1, len(nav.outgoing(cv, nodes[t], edges[t - 1] if t else sin))))
+                                  for t in range(len(edges)))}
+            rows.append(row)
+        for r in _rel_core(cv, n_pairs, n_seeds, M, seed, ("local",), [("single", 0.0), ("equal:3", 0.0),
+                           ("every", 0.0), ("opt", 4.0)], [(0.05, 0.05, 0.0)], extra=info):
+            r["kind"] = "walk"
+            rows.append(r)
+    return rows
+
+
 # ----------------------------------------------------------------------------- driver
 def _run(fn, jobs, prior_path, n_jobs, log=print, label="", check=(2, 6)):
     """Run fn over jobs in a process pool; results keep the job order. If a worker dies (BrokenProcessPool,
@@ -480,7 +657,8 @@ def write_csv(path, rows):
         w.writerows(rows)
 
 
-def run_all(cfg: Config, which=("e1", "e2", "e4", "e5", "e9", "lofo", "e6", "e7", "e8"), log=print):
+def run_all(cfg: Config, which=("e1", "e2", "e4", "e5", "e9", "e11", "e12", "lofo", "e6", "e7", "e8", "e13", "e14",
+                                 "e15"), log=print):
     """Resumable: an experiment whose CSV already exists is skipped (cfg.force recomputes). LOFO is saved per
     held-out family, so an interrupted LOFO resumes at the next family."""
     os.makedirs(cfg.out, exist_ok=True)
@@ -524,9 +702,31 @@ def run_all(cfg: Config, which=("e1", "e2", "e4", "e5", "e9", "lofo", "e6", "e7"
                         pp, cfg.jobs, log, "E9", ck)
             write_csv(out("e9_hierarchy"), rows)
             log(f"  E9 hierarchy: {len(rows)} rows, {time.time() - t0:.0f}s")
+        if "e11" in which and not _done(cfg, out("e11_real_bits"), log):
+            t0 = time.time()
+            rows = _run(_e11_canvas, [(cv, cfg.e11_pairs, 61 + i) for i, cv in enumerate(test)], pp, cfg.jobs, log, "E11", ck)
+            write_csv(out("e11_real_bits"), rows)
+            log(f"  E11 real bits: {len(rows)} rows, roundtrip ok {sum(r['roundtrip_ok'] for r in rows)}/{len(rows)}, "
+                f"{time.time() - t0:.0f}s")
+        if "e12" in which and not _done(cfg, out("e12_uniform_vs_learned"), log):
+            t0 = time.time()
+            rows = _run(_e12_canvas, [(cv, cfg.rel_pairs, cfg.seeds, cfg.sim_M, 71 + i) for i, cv in enumerate(test)],
+                        pp, cfg.jobs, log, "E12", ck)
+            write_csv(out("e12_uniform_vs_learned"), rows)
+            log(f"  E12 uniform vs learned: {len(rows)} rows, {time.time() - t0:.0f}s")
+        if "e15" in which and not _done(cfg, out("e15_networks"), log):
+            t0 = time.time()
+            thr = json.load(open(os.path.join(cfg.out, "cache", str(size), "thresholds.json")))["thresholds"]
+            _, te_k = split(cfg)
+            jobs = [(f, canvas_seed(size, fi, k), size, thr, f"{f}-{size}-{k:02d}", cfg.sweep_pairs, cfg.seeds,
+                     cfg.sim_M, 81 + 10 * fi + k) for fi, f in enumerate(FAMILIES) if f in cfg.families for k in te_k]
+            rows = _run(_e15_canvas, jobs, pp, cfg.jobs, log, "E15", ck)
+            write_csv(out("e15_networks"), rows)
+            log(f"  E15 network shapes: {len(rows)} rows, {time.time() - t0:.0f}s")
         sweep_test = test if size == min(cfg.sizes) else []      # sweeps on the smallest size only
         for key, fn, name in (("e6", _e6_canvas, "e6_drift"), ("e7", _e7_canvas, "e7_check"),
-                              ("e8", _e8_canvas, "e8_guide")):
+                              ("e8", _e8_canvas, "e8_guide"), ("e13", _e13_canvas, "e13_sensing"),
+                              ("e14", _e14_canvas, "e14_bursts_walkback")):
             if key in which and sweep_test and not _done(cfg, out(name), log):
                 t0 = time.time()
                 rows = _run(fn, [(cv, cfg.sweep_pairs, cfg.seeds, cfg.sim_M, 41 + i) for i, cv in enumerate(sweep_test)],

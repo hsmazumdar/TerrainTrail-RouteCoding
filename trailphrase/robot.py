@@ -30,6 +30,27 @@ class RobotParams:
     max_retries: int = 3
     budget_factor: float = 1.5
     drift: float = 0.0          # path-integration heading noise, radians per cell step (random walk)
+    len_noise: float = 0.0      # relative error of the robot's stretch-length measurement (sd of a Gaussian factor)
+    grade_noise: float = 0.0    # probability that the robot misreads a stretch's grade
+    tolerant: bool = False      # accept if the checksum of any near-boundary reading of the lengths matches
+    burst: float = 0.0          # 0 = independent errors; else P(bad -> bad) of a two-state (Gilbert) error process
+    back_err: float = 0.0       # per-fork probability of an error while walking back to the checkpoint
+
+
+BURST_BAD_SHARE = 0.2           # stationary share of forks in the bad state
+BURST_BAD_FACTOR = 3.5          # error-rate multiplier in the bad state (good state: (1 - 0.2*3.5) / 0.8 = 0.375)
+
+
+def _rate_factor(rp: RobotParams, rng: random.Random) -> float:
+    """Error-rate multiplier at this fork. Under the burst model the mean error rate stays at p_slip / p_miss."""
+    if rp.burst <= 0:
+        return 1.0
+    bad = getattr(rng, "_bad", rng.random() < BURST_BAD_SHARE)
+    stay_bad = rp.burst
+    to_bad = (1 - stay_bad) * BURST_BAD_SHARE / (1 - BURST_BAD_SHARE)
+    bad = (rng.random() < stay_bad) if bad else (rng.random() < to_bad)
+    rng._bad = bad
+    return BURST_BAD_FACTOR if bad else (1 - BURST_BAD_SHARE * BURST_BAD_FACTOR) / (1 - BURST_BAD_SHARE)
 
 
 @dataclass
@@ -69,7 +90,7 @@ def run_segment(cv: Canvas, node: int, ein, decisions, exp_energy: float, rp: Ro
             if want is None:
                 return SegResult(node, ein, energy, "deadend", path, noticed, start_in)
             eid, other = want
-            if len(outs) >= 2 and rng.random() < rp.p_slip:
+            if len(outs) >= 2 and rng.random() < rp.p_slip * _rate_factor(rp, rng):
                 eid, other, _ = rng.choice([o for o in outs if o[0] != want[0]])
         energy += cv.edge_cost_from(eid, node)
         path.append((node, eid))
@@ -87,7 +108,7 @@ def run_segment(cv: Canvas, node: int, ein, decisions, exp_energy: float, rp: Ro
                 prev = cur
         node, ein = other, eid
         n_out = len(outgoing(cv, node, ein))
-        missed = n_out >= 2 and rng.random() < rp.p_miss
+        missed = n_out >= 2 and rng.random() < rp.p_miss * (_rate_factor(rp, rng) if rp.burst > 0 else 1.0)
         if not missed:
             counted += 1
             if counted >= m:
@@ -108,6 +129,7 @@ class Segment:
     vec: tuple | None = None     # (bearing bin, distance bin) when the goal-aligned prior is used
     target: tuple | None = None  # decoded checkpoint position, world coordinates (robot side)
     how: str = "sep"             # segment-level coding used: 'sep', 'length', 'pattern' or 'escape'
+    exp_items: tuple | None = None   # the expected record itself (for diagnostics: identical-record share q)
 
 
 @dataclass
@@ -121,16 +143,30 @@ class Episode:
     false_accepts: int = 0       # checkpoints accepted on the wrong node (only counted when true_nodes is given)
 
 
-def accepts(cv: Canvas, r, seg, rp: RobotParams) -> bool:
-    """The robot's checkpoint test: it arrived (by its own count) and the checksum of its own trace matches."""
+def accepts(cv: Canvas, r, seg, rp: RobotParams, rng: random.Random | None = None, stats: dict | None = None) -> bool:
+    """The robot's checkpoint test: it arrived (by its own count) and the checksum of its own trace matches.
+    With sensing errors (len_noise, grade_noise) or a tolerant check, the record is the robot's measured one."""
     lvl = nav.CHECK_LEVEL if rp.check_level is None else rp.check_level
-    return r.status == "arrived" and (
-        lvl == 0 or trace_check(cv, r.path, r.start_in, r.noticed, lvl, rp.hash_bits) == seg.exp_check)
+    if r.status != "arrived":
+        return False
+    if lvl == 0:
+        return True
+    sensing = rp.len_noise > 0 or rp.grade_noise > 0 or rp.tolerant
+    if not sensing or lvl != 2 or nav.TRACE_LEN != "log":
+        return trace_check(cv, r.path, r.start_in, r.noticed, lvl, rp.hash_bits) == seg.exp_check
+    recs = nav.measured_records(cv, r.path, r.start_in, r.noticed, rng or random.Random(0), rp.len_noise,
+                                rp.grade_noise, rp.tolerant)
+    if stats is not None:
+        stats["candidates"] = stats.get("candidates", 0) + len(recs)
+        stats["checks"] = stats.get("checks", 0) + 1
+    return any(nav.record_check(rec, rp.hash_bits) == seg.exp_check for rec in recs)
 
 
 def decode(cv: Canvas, segments, start: int, start_in, goal: int, rp: RobotParams, rng: random.Random,
-           true_nodes=None) -> Episode:
-    """true_nodes: optional list of the true checkpoint node per segment, used only to count false accepts."""
+           true_nodes=None, stats: dict | None = None) -> Episode:
+    """true_nodes: optional list of the true checkpoint node per segment, used only to count false accepts.
+    stats: optional dict that collects wrong arrivals, how many of them left a record identical to the expected one
+    (q), how many the check accepted, and walk-back failures."""
     node, ein = start, start_in
     total, retries, trace, seg_extra = 0.0, 0, [], []
     n_false = 0
@@ -147,7 +183,17 @@ def decode(cv: Canvas, segments, start: int, start_in, goal: int, rp: RobotParam
             r = run_segment(cv, node, ein, seg.tokens, seg.exp_energy, rp, rng, tgt)
             spent += r.energy
             trace += [("walk", a, e) for a, e in r.path]
-            if accepts(cv, r, seg, rp):
+            acc = accepts(cv, r, seg, rp, rng, stats)
+            if stats is not None and true_nodes is not None and r.status == "arrived" and r.node != true_nodes[si]:
+                stats["wrong_arrivals"] = stats.get("wrong_arrivals", 0) + 1
+                stats["wrong_accepted"] = stats.get("wrong_accepted", 0) + int(acc)
+                if seg.exp_items is not None:
+                    same = nav.trace_items(cv, r.path, r.start_in, r.noticed, 2) == seg.exp_items
+                    stats["wrong_same_record"] = stats.get("wrong_same_record", 0) + int(same)
+            if stats is not None and true_nodes is not None and r.status == "arrived" and r.node == true_nodes[si]:
+                stats["right_arrivals"] = stats.get("right_arrivals", 0) + 1
+                stats["right_rejected"] = stats.get("right_rejected", 0) + int(not acc)
+            if acc:
                 if true_nodes is not None and r.node != true_nodes[si]:
                     n_false += 1
                 node, ein = r.node, r.ein
@@ -157,6 +203,14 @@ def decode(cv: Canvas, segments, start: int, start_in, goal: int, rp: RobotParam
             spent += r.energy
             trace += [("retrace", a, e) for a, e in reversed(r.path)]
             retries += 1
+            if rp.back_err > 0 and r.path and rng.random() > (1 - rp.back_err) ** len(r.path):
+                # walk-back error: the robot ends one fork away from the checkpoint and believes it is there
+                outs = [(e2, o2) for e2, o2, _ in cv.adj[node]]
+                if outs:
+                    e2, o2 = rng.choice(outs)
+                    node, ein = o2, e2
+                    if stats is not None:
+                        stats["back_lost"] = stats.get("back_lost", 0) + 1
         total += spent
         seg_extra.append(spent - seg.exp_energy)
         if not ok:

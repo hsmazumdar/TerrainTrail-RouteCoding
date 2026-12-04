@@ -1,8 +1,10 @@
 """Rebuild the paper's tables (medians over test canvases of per-canvas means) from the result CSVs.
 
-    python make_tables.py [results_folder]      default: data/results_v3
+    python make_tables.py [results_v3_folder] [results_v4_folder]
+        defaults: data/results_v3 and data/results_v4
 
-Writes Table1..Table6 CSVs into <results_folder>/tables/ and prints them.
+Writes Table1..Table6 (from the v3 study) into <results_v3>/tables/ and, from the v4 study, the checksum-length
+table (paper Table 5, E13) and the real-bits and uniform-vs-learned summaries (E11, E12) into <results_v4>/tables/.
 """
 import sys
 from pathlib import Path
@@ -12,6 +14,7 @@ import pandas as pd
 from scipy.stats import wilcoxon
 
 R = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(__file__).parent / "data" / "results_v3"
+R4 = Path(sys.argv[2]) if len(sys.argv) > 2 else Path(__file__).parent / "data" / "results_v4"
 OUT = R / "tables"
 OUT.mkdir(exist_ok=True)
 
@@ -89,3 +92,29 @@ for n in (128, 256):
     for f, r in med.iterrows():
         rows.append(dict(size=n, held_out_family=f, **{f"bits_{c}": round(r[c], 1) for c in med.columns}))
 save(pd.DataFrame(rows), "Table6_leave_one_family_out")
+
+
+# ---------------------------------------------------------------- v4 study (local-feature ranker)
+if (R4 / "e13_sensing_128.csv").exists():
+    R, OUT = R4, R4 / "tables"
+    OUT.mkdir(exist_ok=True)
+    # Paper Table 5: checksum length against detection (E13; 15 % bins, no sensing noise, exact comparison)
+    d = csv("e13_sensing_128")
+    d["tolerant"] = d.tolerant.astype(str)
+    x = d[(d.bin == 1.15) & (d.len_noise == 0) & (d.grade_noise == 0) & (d.tolerant.isin(["False", "0"]))]
+    g = x.groupby(["hash_bits", "canvas"])[["bits", "arrive", "false_accept"]].mean().groupby("hash_bits").median()
+    t = g.reset_index().rename(columns={"hash_bits": "k_bits", "bits": "bits_per_destination"})
+    t["two_pow_minus_k"] = (2.0 ** -t.k_bits).round(3)
+    save(t.round(3), "Table5_checksum_length_E13")
+    # E12: learned ranker against a uniform code, same plans and noise
+    rows = []
+    for n in (128, 256):
+        if not (R / f"e12_uniform_vs_learned_{n}.csv").exists():
+            continue
+        e = csv(f"e12_uniform_vs_learned_{n}")
+        for (sl, sc, b), grp in e.groupby(["p_slip", "scheme", "beta"]):
+            pc = grp.groupby(["canvas", "coder"])[["bits", "arrive"]].mean().unstack()
+            rows.append(dict(size=n, slip_miss=sl, scheme=sc, beta=b,
+                             bits_learned=round(pc["bits"]["learned"].median(), 2), bits_uniform=round(pc["bits"]["uniform"].median(), 2),
+                             arrive_learned=round(pc["arrive"]["learned"].median(), 3), arrive_uniform=round(pc["arrive"]["uniform"].median(), 3)))
+    save(pd.DataFrame(rows), "E12_uniform_vs_learned")

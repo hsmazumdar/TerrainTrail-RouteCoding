@@ -448,6 +448,53 @@ def drainage_ridge_network(h: np.ndarray, effort: np.ndarray, area: float) -> np
     return joined
 
 
+LOOPS = 0               # E15: extra loop-closing connectors per 128x128 of area (0 = tree-like v3 networks)
+
+
+def add_loops(trail: np.ndarray, effort: np.ndarray, n_loops: int, rng: np.random.Generator, n: int) -> np.ndarray:
+    """Close loops: join pairs of trail cells that are near in the plane but far apart along the trail, each by its
+    least-effort connector path. Gives networks with cycles and more forks, like real path networks."""
+    from collections import deque
+    trail = trail.copy()
+    g = _grid_graph(effort)
+    rmin, rmax = 6 * n / 128, 18 * n / 128
+    for _ in range(n_loops * 6):
+        if n_loops <= 0:
+            break
+        cells = np.argwhere(trail)
+        a = cells[rng.integers(len(cells))]
+        d = np.hypot(*(cells - a).T)
+        cand = cells[(d >= rmin) & (d <= rmax)]
+        if len(cand) == 0:
+            continue
+        # trail distance from a (BFS on the trail mask, 8-connected), limited to 4 * rmax
+        lim = int(4 * rmax)
+        dist = {tuple(a): 0}
+        q = deque([tuple(a)])
+        while q:
+            y, x = q.popleft()
+            if dist[(y, x)] >= lim:
+                continue
+            for dy in (-1, 0, 1):
+                for dx in (-1, 0, 1):
+                    yy, xx = y + dy, x + dx
+                    if (dy or dx) and 0 <= yy < n and 0 <= xx < n and trail[yy, xx] and (yy, xx) not in dist:
+                        dist[(yy, xx)] = dist[(y, x)] + 1
+                        q.append((yy, xx))
+        far = [c for c in cand if tuple(c) not in dist]
+        if not far:
+            continue
+        b = far[rng.integers(len(far))]
+        src, dst = int(a[0] * n + a[1]), int(b[0] * n + b[1])
+        _, pred = dijkstra(g, directed=True, indices=src, return_predecessors=True)
+        cur = dst
+        while cur >= 0 and cur != src:
+            trail.flat[cur] = True
+            cur = int(pred[cur])
+        n_loops -= 1
+    return trail
+
+
 def generate_canvas(family: str, seed: int, n: int = 128, thresholds=None, name: str | None = None) -> Canvas:
     """v3 canvas: trails follow drainage lines and ridge crests (see module docstring)."""
     rng = np.random.default_rng(seed)
@@ -459,6 +506,8 @@ def generate_canvas(family: str, seed: int, n: int = 128, thresholds=None, name:
     effort = 0.2 + A_SLOPE * slope / 8.0 + B_ROUGH * rough
     area = (n / 128.0) ** 2
     trail = drainage_ridge_network(h, effort, area)
+    if LOOPS > 0:
+        trail = add_loops(trail, effort, int(round(LOOPS * area)), np.random.default_rng(seed + 7919), n)
     trail = ndimage.binary_closing(ndimage.binary_dilation(trail, np.ones((3, 3))), np.ones((3, 3)))
     trail = _zhang_suen(trail)
     trail = _prune_spurs(trail, MIN_SPUR)

@@ -200,6 +200,7 @@ def trace_items(cv: Canvas, steps, start_in, noticed=None, level: int = 2):
     return tuple(items)
 
 
+LEN_BASE = 1.15          # width of the log length bins (1.15 = about 15 %)
 TRACE_LEN = "log"        # how the robot records a stretch length: 'log' (~15% bins, final), 'bins3' (<=8, <=20, longer;
                          # first v3 run: too coarse, a missed fork often left the record unchanged), 'exact'
 
@@ -210,7 +211,7 @@ def _stretch_len(n: int, coarse: bool = False):
     if TRACE_LEN == "exact":
         return n
     if TRACE_LEN == "log":
-        return int(round(math.log(max(1, n)) / math.log(1.15)))
+        return int(round(math.log(max(1, n)) / math.log(LEN_BASE)))
     return len_bin(n)
 
 
@@ -244,6 +245,67 @@ def trace_check(cv: Canvas, steps, start_in, noticed=None, level: int | None = N
         return 0
     k = CHECK_HASH_BITS if hbits is None else hbits
     return zlib.crc32(repr(trace_items(cv, steps, start_in, noticed, level)).encode()) & ((1 << k) - 1)
+
+
+def trace_raw(cv: Canvas, steps, start_in, noticed=None):
+    """As trace_items(level 2) but with each stretch's true length in cells: [("d", n, idx) | ("s", grade, ncells)]."""
+    items, run, ein = [], [], start_in
+    for i, (a, e) in enumerate(steps):
+        if noticed is None or noticed[i] or i == 0:
+            if i > 0:
+                items.append(("s", _majority(run), len(run)))
+            run = []
+            outs = outgoing(cv, a, ein)
+            idx = next((k for k, o in enumerate(outs) if o[0] == e), -1)
+            items.append(("d", len(outs), idx))
+        run.extend(_cell_grade(cv, c) for c in cv.edge_cells_from(e, a))
+        run.append(-1)
+        ein = e
+    if steps:
+        items.append(("s", _majority(run), len(run)))
+    return items
+
+
+TOL = 0.2      # tolerant check: a measured log-length within TOL bins of a bin boundary may be read either way
+
+
+def measured_records(cv: Canvas, steps, start_in, noticed, rng, len_noise=0.0, grade_noise=0.0, tolerant=False,
+                     max_ambiguous=3):
+    """The robot's record with sensing errors (level 2, log length bins): each stretch length is measured as
+    n * (1 + N(0, len_noise)) and each stretch grade is misread with probability grade_noise.
+    Returns a list of candidate records: one, or with tolerant=True every combination of the two nearest bins for
+    up to max_ambiguous stretches whose measured length lies near a bin boundary."""
+    import itertools
+    base, amb = [], []
+    lg = math.log(LEN_BASE)
+    for it in trace_raw(cv, steps, start_in, noticed):
+        if it[0] == "d":
+            base.append(it)
+            continue
+        g, n = it[1], it[2]
+        if grade_noise > 0 and rng.random() < grade_noise:
+            g = rng.choice([x for x in range(3) if x != g])
+        nm = max(1.0, n * (1.0 + rng.gauss(0.0, len_noise))) if len_noise > 0 else float(max(1, n))
+        x = math.log(nm) / lg
+        b = int(round(x))
+        if tolerant and len(amb) < max_ambiguous and abs(x - b) > 0.5 - TOL:
+            alt = b + (1 if x > b else -1)
+            amb.append((len(base), (b, alt)))
+        base.append(("e", g, b))
+    if not amb:
+        return [tuple(base)]
+    out = []
+    for combo in itertools.product(*[opts for _, opts in amb]):
+        rec = list(base)
+        for (pos, _), b in zip(amb, combo):
+            rec[pos] = ("e", rec[pos][1], b)
+        out.append(tuple(rec))
+    return out
+
+
+def record_check(rec, hbits: int | None = None):
+    k = CHECK_HASH_BITS if hbits is None else hbits
+    return zlib.crc32(repr(rec).encode()) & ((1 << k) - 1)
 
 
 # ----------------------------------------------------------------------------- routes (guide side)

@@ -1,0 +1,1043 @@
+
+================================================================
+Started 04-12-2026  0:39:11.64 on I9WIN10 in C:\Users\Admin\TrailPhrases_v4_run with 8 parallel jobs
+== start 2026-12-04 00:39:13  jobs=8  sizes=[128, 256]  force=False
+== size 128
+  built 60 canvases of 128x128 in 5s; grade thresholds 1.084, 1.487
+  prior 128: ranker + vocabularies from 40 canvases in 172s; achieved V local [6, 6, 6, 6] goal [6, 6, 6, 6]; segment code from 4836 training segments in 38s: 0 patterns cover 0% of segments
+    E1 1/20
+    E1 2/20
+    E1 3/20
+    E1 4/20
+    E1 5/20
+    E1 6/20
+    E1 7/20
+    E1 8/20
+    E1 9/20
+    E1 10/20
+    E1 11/20
+    E1 12/20
+    E1 13/20
+    E1 14/20
+    E1 15/20
+    E1 16/20
+    E1 17/20
+    E1 18/20
+    E1 19/20
+    E1 20/20
+  E1 compression: 2000 rows, 11s
+    E2 1/20
+    E2 2/20
+    E2 3/20
+    E2 4/20
+    E2 5/20
+    E2 6/20
+    E2 7/20
+    E2 8/20
+    E2 9/20
+    E2 10/20
+    E2 11/20
+    E2 12/20
+    E2 13/20
+    E2 14/20
+    E2 15/20
+    E2 16/20
+    E2 17/20
+    E2 18/20
+    E2 19/20
+    E2 20/20
+  E2/E3/E6 reliability: 36000 rows, 346s
+    E4 1/20
+    E4 2/20
+    E4 3/20
+    E4 4/20
+    E4 5/20
+    E4 6/20
+    E4 7/20
+    E4 8/20
+    E4 9/20
+    E4 10/20
+    E4 11/20
+    E4 12/20
+    E4 13/20
+    E4 14/20
+    E4 15/20
+    E4 16/20
+    E4 17/20
+    E4 18/20
+    E4 19/20
+    E4 20/20
+  E4 vocabulary sweep: 2000 rows, 80s
+    E5 1/20
+    E5 2/20
+    E5 3/20
+    E5 4/20
+    E5 5/20
+    E5 6/20
+    E5 7/20
+    E5 8/20
+    E5 9/20
+    E5 10/20
+    E5 11/20
+    E5 12/20
+    E5 13/20
+    E5 14/20
+    E5 15/20
+    E5 16/20
+    E5 17/20
+    E5 18/20
+    E5 19/20
+    E5 20/20
+  E5 storage: 20 rows, 2s
+    E9 1/20
+    E9 2/20
+    E9 3/20
+    E9 4/20
+    E9 5/20
+    E9 6/20
+    E9 7/20
+    E9 8/20
+    E9 9/20
+    E9 10/20
+    E9 11/20
+    E9 12/20
+    E9 13/20
+    E9 14/20
+    E9 15/20
+    E9 16/20
+    E9 17/20
+    E9 18/20
+    E9 19/20
+    E9 20/20
+  E9 hierarchy: 9600 rows, 276s
+    E11 1/20
+    E11 2/20
+    E11 3/20
+    E11 4/20
+    E11 5/20
+    E11 6/20
+    E11 7/20
+    E11 8/20
+    E11 9/20
+    E11 10/20
+    E11 11/20
+    E11 12/20
+    E11 13/20
+    E11 14/20
+    E11 15/20
+    E11 16/20
+    E11 17/20
+    E11 18/20
+    E11 19/20
+    E11 20/20
+  E11 real bits: 1800 rows, roundtrip ok 1800/1800, 14s
+    E12 1/20
+    E12 2/20
+    E12 3/20
+    E12 4/20
+    E12 5/20
+    E12 6/20
+    E12 7/20
+    E12 8/20
+    E12 9/20
+    E12 10/20
+    E12 11/20
+    E12 12/20
+    E12 13/20
+    E12 14/20
+    E12 15/20
+    E12 16/20
+    E12 17/20
+    E12 18/20
+    E12 19/20
+    E12 20/20
+  E12 uniform vs learned: 9600 rows, 126s
+    E15 1/20
+    E15 2/20
+    E15 3/20
+    E15 4/20
+    E15 5/20
+    E15 6/20
+    E15 7/20
+    E15 8/20
+    E15 9/20
+    E15 10/20
+    E15 11/20
+    E15 12/20
+    E15 13/20
+    E15 14/20
+    E15 15/20
+    E15 16/20
+    E15 17/20
+    E15 18/20
+    E15 19/20
+    E15 20/20
+  E15 network shapes: 3000 rows, 147s
+    E6 1/20
+    E6 2/20
+    E6 3/20
+    E6 4/20
+    E6 5/20
+    E6 6/20
+    E6 7/20
+    E6 8/20
+    E6 9/20
+    E6 10/20
+    E6 11/20
+    E6 12/20
+    E6 13/20
+    E6 14/20
+    E6 15/20
+    E6 16/20
+    E6 17/20
+    E6 18/20
+    E6 19/20
+    E6 20/20
+  E6 e6_drift: 6000 rows, 114s
+    E7 1/20
+    E7 2/20
+    E7 3/20
+    E7 4/20
+    E7 5/20
+    E7 6/20
+    E7 7/20
+    E7 8/20
+    E7 9/20
+    E7 10/20
+    E7 11/20
+    E7 12/20
+    E7 13/20
+    E7 14/20
+    E7 15/20
+    E7 16/20
+    E7 17/20
+    E7 18/20
+    E7 19/20
+    E7 20/20
+  E7 e7_check: 8000 rows, 441s
+    E8 1/20
+    E8 2/20
+    E8 3/20
+    E8 4/20
+    E8 5/20
+    E8 6/20
+    E8 7/20
+    E8 8/20
+    E8 9/20
+    E8 10/20
+    E8 11/20
+    E8 12/20
+    E8 13/20
+    E8 14/20
+    E8 15/20
+    E8 16/20
+    E8 17/20
+    E8 18/20
+    E8 19/20
+    E8 20/20
+  E8 e8_guide: 7200 rows, 364s
+    E13 1/20
+    E13 2/20
+    E13 3/20
+    E13 4/20
+    E13 5/20
+    E13 6/20
+    E13 7/20
+    E13 8/20
+    E13 9/20
+    E13 10/20
+    E13 11/20
+    E13 12/20
+    E13 13/20
+    E13 14/20
+    E13 15/20
+    E13 16/20
+    E13 17/20
+    E13 18/20
+    E13 19/20
+    E13 20/20
+  E13 e13_sensing: 12800 rows, 387s
+    E14 1/20
+    E14 2/20
+    E14 3/20
+    E14 4/20
+    E14 5/20
+    E14 6/20
+    E14 7/20
+    E14 8/20
+    E14 9/20
+    E14 10/20
+    E14 11/20
+    E14 12/20
+    E14 13/20
+    E14 14/20
+    E14 15/20
+    E14 16/20
+    E14 17/20
+    E14 18/20
+    E14 19/20
+    E14 20/20
+  E14 e14_bursts_walkback: 5400 rows, 57s
+  prior 128_lofo-valley: ranker + vocabularies from 32 canvases in 133s; achieved V local [6, 6, 6, 6] goal [6, 6, 6, 6]; segment code from 3893 training segments in 33s: 0 patterns cover 0% of segments
+    LOFO valley in_family 1/4
+    LOFO valley in_family 2/4
+    LOFO valley in_family 3/4
+    LOFO valley in_family 4/4
+    LOFO valley held_out 1/4
+    LOFO valley held_out 2/4
+    LOFO valley held_out 3/4
+    LOFO valley held_out 4/4
+  LOFO valley: done, 181s so far
+  prior 128_lofo-ridges: ranker + vocabularies from 32 canvases in 135s; achieved V local [6, 6, 6, 6] goal [6, 6, 6, 6]; segment code from 3840 training segments in 32s: 0 patterns cover 0% of segments
+    LOFO ridges in_family 1/4
+    LOFO ridges in_family 2/4
+    LOFO ridges in_family 3/4
+    LOFO ridges in_family 4/4
+    LOFO ridges held_out 1/4
+    LOFO ridges held_out 2/4
+    LOFO ridges held_out 3/4
+    LOFO ridges held_out 4/4
+  LOFO ridges: done, 364s so far
+  prior 128_lofo-mesa: ranker + vocabularies from 32 canvases in 132s; achieved V local [6, 6, 6, 6] goal [6, 6, 6, 6]; segment code from 3790 training segments in 30s: 0 patterns cover 0% of segments
+    LOFO mesa in_family 1/4
+    LOFO mesa in_family 2/4
+    LOFO mesa in_family 3/4
+    LOFO mesa in_family 4/4
+    LOFO mesa held_out 1/4
+    LOFO mesa held_out 2/4
+    LOFO mesa held_out 3/4
+    LOFO mesa held_out 4/4
+  LOFO mesa: done, 544s so far
+  prior 128_lofo-hills: ranker + vocabularies from 32 canvases in 143s; achieved V local [6, 6, 6, 6] goal [6, 6, 6, 6]; segment code from 3996 training segments in 36s: 0 patterns cover 0% of segments
+    LOFO hills in_family 1/4
+    LOFO hills in_family 2/4
+    LOFO hills in_family 3/4
+    LOFO hills in_family 4/4
+    LOFO hills held_out 1/4
+    LOFO hills held_out 2/4
+    LOFO hills held_out 3/4
+    LOFO hills held_out 4/4
+  LOFO hills: done, 736s so far
+  prior 128_lofo-floodplain: ranker + vocabularies from 32 canvases in 134s; achieved V local [6, 6, 6, 6] goal [6, 6, 6, 6]; segment code from 3738 training segments in 31s: 0 patterns cover 0% of segments
+    LOFO floodplain in_family 1/4
+    LOFO floodplain in_family 2/4
+    LOFO floodplain in_family 3/4
+    LOFO floodplain in_family 4/4
+    LOFO floodplain held_out 1/4
+    LOFO floodplain held_out 2/4
+    LOFO floodplain held_out 3/4
+    LOFO floodplain held_out 4/4
+  LOFO floodplain: done, 923s so far
+  E4 leave-one-family-out: 4000 rows, 923s
+== size 256
+  built 60 canvases of 256x256 in 17s; grade thresholds 1.236, 1.927
+  prior 256: ranker + vocabularies from 40 canvases in 300s; achieved V local [6, 6, 6, 6] goal [6, 6, 6, 6]; segment code from 8336 training segments in 142s: 0 patterns cover 0% of segments
+    E1 1/20
+    E1 2/20
+    E1 3/20
+    E1 4/20
+    E1 5/20
+    E1 6/20
+    E1 7/20
+    E1 8/20
+    E1 9/20
+    E1 10/20
+    E1 11/20
+    E1 12/20
+    E1 13/20
+    E1 14/20
+    E1 15/20
+    E1 16/20
+    E1 17/20
+    E1 18/20
+    E1 19/20
+    E1 20/20
+  E1 compression: 2000 rows, 12s
+    E2 1/20
+    E2 2/20
+    E2 3/20
+    E2 4/20
+    E2 5/20
+    E2 6/20
+    E2 7/20
+    E2 8/20
+    E2 9/20
+    E2 10/20
+    E2 11/20
+    E2 12/20
+    E2 13/20
+    E2 14/20
+    E2 15/20
+    E2 16/20
+    E2 17/20
+    E2 18/20
+    E2 19/20
+    E2 20/20
+  E2/E3/E6 reliability: 36000 rows, 1172s
+    E4 1/20
+    E4 2/20
+    E4 3/20
+    E4 4/20
+    E4 5/20
+    E4 6/20
+    E4 7/20
+    E4 8/20
+    E4 9/20
+    E4 10/20
+    E4 11/20
+    E4 12/20
+    E4 13/20
+    E4 14/20
+    E4 15/20
+    E4 16/20
+    E4 17/20
+    E4 18/20
+    E4 19/20
+    E4 20/20
+  E4 vocabulary sweep: 2000 rows, 263s
+    E5 1/20
+    E5 2/20
+    E5 3/20
+    E5 4/20
+    E5 5/20
+    E5 6/20
+    E5 7/20
+    E5 8/20
+    E5 9/20
+    E5 10/20
+    E5 11/20
+    E5 12/20
+    E5 13/20
+    E5 14/20
+    E5 15/20
+    E5 16/20
+    E5 17/20
+    E5 18/20
+    E5 19/20
+    E5 20/20
+  E5 storage: 20 rows, 4s
+    E9 1/20
+    E9 2/20
+    E9 3/20
+    E9 4/20
+    E9 5/20
+    E9 6/20
+    E9 7/20
+    E9 8/20
+    E9 9/20
+    E9 10/20
+    E9 11/20
+    E9 12/20
+    E9 13/20
+    E9 14/20
+    E9 15/20
+    E9 16/20
+    E9 17/20
+    E9 18/20
+    E9 19/20
+    E9 20/20
+  E9 hierarchy: 9600 rows, 950s
+    E11 1/20
+    E11 2/20
+    E11 3/20
+    E11 4/20
+    E11 5/20
+    E11 6/20
+    E11 7/20
+    E11 8/20
+    E11 9/20
+    E11 10/20
+    E11 11/20
+    E11 12/20
+    E11 13/20
+    E11 14/20
+    E11 15/20
+    E11 16/20
+    E11 17/20
+    E11 18/20
+    E11 19/20
+    E11 20/20
+  E11 real bits: 1800 rows, roundtrip ok 1800/1800, 46s
+    E12 1/20
+    E12 2/20
+    E12 3/20
+    E12 4/20
+    E12 5/20
+    E12 6/20
+    E12 7/20
+    E12 8/20
+    E12 9/20
+    E12 10/20
+    E12 11/20
+    E12 12/20
+    E12 13/20
+    E12 14/20
+    E12 15/20
+    E12 16/20
+    E12 17/20
+    E12 18/20
+    E12 19/20
+    E12 20/20
+  E12 uniform vs learned: 9600 rows, 439s
+    E15 1/20
+    E15 2/20
+    E15 3/20
+    E15 4/20
+    E15 5/20
+    E15 6/20
+    E15 7/20
+    E15 8/20
+    E15 9/20
+    E15 10/20
+    E15 11/20
+    E15 12/20
+    E15 13/20
+    E15 14/20
+    E15 15/20
+    E15 16/20
+    E15 17/20
+    E15 18/20
+    E15 19/20
+    E15 20/20
+  E15 network shapes: 3000 rows, 606s
+  prior 256_lofo-valley: ranker + vocabularies from 32 canvases in 235s; achieved V local [6, 6, 6, 6] goal [6, 6, 6, 6]; segment code from 6591 training segments in 118s: 0 patterns cover 0% of segments
+    LOFO valley in_family 1/4
+    LOFO valley in_family 2/4
+    LOFO valley in_family 3/4
+    LOFO valley in_family 4/4
+    LOFO valley held_out 1/4
+    LOFO valley held_out 2/4
+    LOFO valley held_out 3/4
+    LOFO valley held_out 4/4
+  LOFO valley: done, 414s so far
+  prior 256_lofo-ridges: ranker + vocabularies from 32 canvases in 239s; achieved V local [6, 6, 6, 6] goal [6, 6, 6, 6]; segment code from 6590 training segments in 121s: 0 patterns cover 0% of segments
+    LOFO ridges in_family 1/4
+    LOFO ridges in_family 2/4
+    LOFO ridges in_family 3/4
+    LOFO ridges in_family 4/4
+    LOFO ridges held_out 1/4
+    LOFO ridges held_out 2/4
+    LOFO ridges held_out 3/4
+    LOFO ridges held_out 4/4
+  LOFO ridges: done, 826s so far
+  prior 256_lofo-mesa: ranker + vocabularies from 32 canvases in 237s; achieved V local [6, 6, 6, 6] goal [6, 6, 6, 6]; segment code from 6561 training segments in 115s: 0 patterns cover 0% of segments
+    LOFO mesa in_family 1/4
+    LOFO mesa in_family 2/4
+    LOFO mesa in_family 3/4
+    LOFO mesa in_family 4/4
+    LOFO mesa held_out 1/4
+    LOFO mesa held_out 2/4
+    LOFO mesa held_out 3/4
+    LOFO mesa held_out 4/4
+  LOFO mesa: done, 1230s so far
+  prior 256_lofo-hills: ranker + vocabularies from 32 canvases in 248s; achieved V local [6, 6, 6, 6] goal [6, 6, 6, 6]; segment code from 6801 training segments in 119s: 0 patterns cover 0% of segments
+    LOFO hills in_family 1/4
+    LOFO hills in_family 2/4
+    LOFO hills in_family 3/4
+    LOFO hills in_family 4/4
+    LOFO hills held_out 1/4
+    LOFO hills held_out 2/4
+    LOFO hills held_out 3/4
+    LOFO hills held_out 4/4
+  LOFO hills: done, 1645s so far
+  prior 256_lofo-floodplain: ranker + vocabularies from 32 canvases in 234s; achieved V local [6, 6, 6, 6] goal [6, 6, 6, 6]; segment code from 6333 training segments in 111s: 0 patterns cover 0% of segments
+    LOFO floodplain in_family 1/4
+    LOFO floodplain in_family 2/4
+    LOFO floodplain in_family 3/4
+    LOFO floodplain in_family 4/4
+    LOFO floodplain held_out 1/4
+    LOFO floodplain held_out 2/4
+    LOFO floodplain held_out 3/4
+    LOFO floodplain held_out 4/4
+  LOFO floodplain: done, 2040s so far
+  E4 leave-one-family-out: 4000 rows, 2040s
+== all done in 158.3 min -> results_v4
+# Results summary (results_v4)
+
+## E1 Compression, 128x128 (bits per destination, noise off)
+
+Canvases: 20. Mean forks per route: 9.5. Mean steps per route: 128. Every encoding also pays the same end overhead (terminator + end check) of 8.0 bits, not included below.
+
+| Encoding | Median bits (95% CI) | Ratio to proposed | Wilcoxon p (Holm) vs proposed |
+| --- | --- | --- | --- |
+| step_list_lzma | 489.4 (483.6-498.3) | 46.76 | 0.0000 |
+| step_list | 360.4 (352.7-391.4) | 34.43 | 0.0000 |
+| waypoints | 133.8 (126.0-141.8) | 12.79 | 0.0000 |
+| content_phrase_V6 | 15.8 (14.6-16.5) | 1.51 | 0.0000 |
+| content_phrase_V64 | 15.8 (14.6-16.5) | 1.51 | 0.0000 |
+| content_learned_prior_goal_vector | 15.0 (14.6-15.3) | 1.43 | 0.0000 |
+| content_learned_prior_auto | 11.4 (10.8-12.1) | 1.09 | 0.0000 |
+| turn_by_turn | 11.3 (10.5-12.1) | 1.08 | 0.0000 |
+| turn_by_turn_uniform (fair baseline) | 10.7 (10.0-11.3) | 1.02 | 0.0000 |
+| content_learned_prior (proposed) | 10.5 (9.8-11.1) | 1.00 |  |
+
+## E1 Compression, 256x256 (bits per destination, noise off)
+
+Canvases: 20. Mean forks per route: 16.6. Mean steps per route: 273. Every encoding also pays the same end overhead (terminator + end check) of 8.0 bits, not included below.
+
+| Encoding | Median bits (95% CI) | Ratio to proposed | Wilcoxon p (Holm) vs proposed |
+| --- | --- | --- | --- |
+| step_list | 789.4 (752.7-851.9) | 43.73 | 0.0000 |
+| step_list_lzma | 783.6 (759.0-794.8) | 43.41 | 0.0000 |
+| waypoints | 271.2 (260.6-280.1) | 15.02 | 0.0000 |
+| content_phrase_V6 | 26.7 (25.9-28.2) | 1.48 | 0.0000 |
+| content_phrase_V64 | 26.7 (25.9-28.2) | 1.48 | 0.0000 |
+| content_learned_prior_goal_vector | 22.4 (21.2-23.0) | 1.24 | 0.0000 |
+| turn_by_turn | 19.7 (18.8-20.4) | 1.09 | 0.0000 |
+| content_learned_prior_auto | 18.8 (18.3-19.4) | 1.04 | 0.0000 |
+| turn_by_turn_uniform (fair baseline) | 18.6 (18.1-19.2) | 1.03 | 0.0004 |
+| content_learned_prior (proposed) | 18.1 (17.6-18.7) | 1.00 |  |
+
+## E2/E3 Reliability, 128x128
+
+Per-canvas means over pairs and noise seeds, then the median over canvases. Energy is relative to the least-effort route and is taken over walks that arrived; a walk that gave up or accepted a wrong checkpoint counts against Arrive. False accept = share of walks that accepted a wrong checkpoint.
+
+### Main condition: slip 0.05, miss 0.05, drift 0
+
+| Prior | Scheme | beta | Bits | Segments | Vectors | Arrive | False accept | Energy (arrived) | Worst (arrived) |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| local | single | 0.00 | 28.2 | 1.0 | 0.0 | 0.830 | 0.005 | 2.44 | 5.77 |
+| local | equal:4 | 0.00 | 40.6 | 2.9 | 0.0 | 0.955 | 0.015 | 1.83 | 3.65 |
+| local | equal:3 | 0.00 | 44.5 | 3.6 | 0.0 | 0.970 | 0.010 | 1.64 | 3.21 |
+| local | equal:2 | 0.00 | 54.5 | 5.2 | 0.0 | 0.975 | 0.015 | 1.51 | 2.63 |
+| local | every | 0.00 | 76.0 | 9.9 | 0.0 | 0.980 | 0.020 | 1.29 | 1.98 |
+| local | opt | 0.25 | 40.3 | 2.9 | 0.0 | 0.960 | 0.010 | 1.79 | 3.66 |
+| local | opt | 1.00 | 54.4 | 5.4 | 0.0 | 0.975 | 0.010 | 1.51 | 2.70 |
+| local | opt | 4.00 | 67.1 | 8.0 | 0.0 | 0.980 | 0.013 | 1.40 | 2.29 |
+| local | opt | 16.00 | 69.0 | 8.4 | 0.0 | 0.980 | 0.013 | 1.37 | 2.25 |
+| auto | single | 0.00 | 29.1 | 1.0 | 0.0 | 0.833 | 0.005 | 2.45 | 5.72 |
+| auto | equal:4 | 0.00 | 43.5 | 2.9 | 0.0 | 0.955 | 0.015 | 1.83 | 3.65 |
+| auto | equal:3 | 0.00 | 48.2 | 3.6 | 0.0 | 0.970 | 0.010 | 1.64 | 3.21 |
+| auto | equal:2 | 0.00 | 59.7 | 5.2 | 0.0 | 0.975 | 0.015 | 1.51 | 2.63 |
+| auto | every | 0.00 | 86.0 | 9.9 | 0.0 | 0.980 | 0.020 | 1.29 | 1.98 |
+| auto | opt | 0.25 | 41.7 | 2.7 | 0.0 | 0.950 | 0.010 | 1.84 | 3.82 |
+| auto | opt | 1.00 | 57.0 | 5.1 | 0.1 | 0.975 | 0.010 | 1.54 | 2.79 |
+| auto | opt | 4.00 | 74.6 | 7.8 | 0.1 | 0.980 | 0.018 | 1.42 | 2.36 |
+| auto | opt | 16.00 | 77.9 | 8.3 | 0.2 | 0.980 | 0.015 | 1.37 | 2.26 |
+
+### Across noise levels (prior local)
+
+| Scheme | beta | slip/miss/drift | Bits | Arrive | False accept | Energy (arrived) | Worst (arrived) |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| single | 0.00 | 0/0/0 | 28.2 | 1.000 | 0.000 | 1.00 | 1.00 |
+| equal:3 | 0.00 | 0/0/0 | 44.5 | 1.000 | 0.000 | 1.00 | 1.00 |
+| every | 0.00 | 0/0/0 | 76.0 | 1.000 | 0.000 | 1.00 | 1.00 |
+| opt | 4.00 | 0/0/0 | 67.1 | 1.000 | 0.000 | 1.00 | 1.00 |
+| single | 0.00 | 0.02/0.02/0 | 28.2 | 0.970 | 0.003 | 1.70 | 4.41 |
+| equal:3 | 0.00 | 0.02/0.02/0 | 44.5 | 0.995 | 0.005 | 1.27 | 2.32 |
+| every | 0.00 | 0.02/0.02/0 | 76.0 | 0.995 | 0.005 | 1.12 | 1.62 |
+| opt | 4.00 | 0.02/0.02/0 | 67.1 | 0.995 | 0.005 | 1.16 | 1.81 |
+| single | 0.00 | 0.05/0.05/0 | 28.2 | 0.830 | 0.005 | 2.44 | 5.77 |
+| equal:3 | 0.00 | 0.05/0.05/0 | 44.5 | 0.970 | 0.010 | 1.64 | 3.21 |
+| every | 0.00 | 0.05/0.05/0 | 76.0 | 0.980 | 0.020 | 1.29 | 1.98 |
+| opt | 4.00 | 0.05/0.05/0 | 67.1 | 0.980 | 0.013 | 1.40 | 2.29 |
+| single | 0.00 | 0.05/0.05/0.02 | 28.2 | 0.830 | 0.005 | 2.44 | 5.77 |
+| equal:3 | 0.00 | 0.05/0.05/0.02 | 44.5 | 0.970 | 0.010 | 1.64 | 3.21 |
+| every | 0.00 | 0.05/0.05/0.02 | 76.0 | 0.980 | 0.020 | 1.29 | 1.98 |
+| opt | 4.00 | 0.05/0.05/0.02 | 67.1 | 0.980 | 0.013 | 1.40 | 2.29 |
+| single | 0.00 | 0.1/0.1/0 | 28.2 | 0.475 | 0.013 | 3.14 | 5.31 |
+| equal:3 | 0.00 | 0.1/0.1/0 | 44.5 | 0.860 | 0.028 | 2.47 | 4.52 |
+| every | 0.00 | 0.1/0.1/0 | 76.0 | 0.950 | 0.033 | 1.76 | 2.92 |
+| opt | 4.00 | 0.1/0.1/0 | 67.1 | 0.940 | 0.025 | 1.94 | 3.24 |
+
+### Paired tests, main condition, prior local (Wilcoxon, Holm over 7 tests)
+
+| Comparison | Canvases | Median A | Median B | p (Holm) |
+| --- | --- | --- | --- | --- |
+| worst (arrived): single vs every | 20 | 5.77 | 1.98 | 0.0000 |
+| worst (arrived): single vs equal:3 | 20 | 5.77 | 3.21 | 0.0000 |
+| worst (arrived): equal:3 vs opt(beta=1) | 20 | 3.21 | 2.70 | 0.0000 |
+| bits: equal:3 vs opt(beta=1) | 20 | 44.54 | 54.42 | 0.0000 |
+| worst (arrived): equal:2 vs opt(beta=4) | 20 | 2.63 | 2.29 | 0.0000 |
+| bits: equal:2 vs opt(beta=4) | 20 | 54.52 | 67.11 | 0.0000 |
+| arrive: single vs every | 20 | 0.83 | 0.98 | 0.0000 |
+
+## E2/E3 Reliability, 256x256
+
+Per-canvas means over pairs and noise seeds, then the median over canvases. Energy is relative to the least-effort route and is taken over walks that arrived; a walk that gave up or accepted a wrong checkpoint counts against Arrive. False accept = share of walks that accepted a wrong checkpoint.
+
+### Main condition: slip 0.05, miss 0.05, drift 0
+
+| Prior | Scheme | beta | Bits | Segments | Vectors | Arrive | False accept | Energy (arrived) | Worst (arrived) |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| local | single | 0.00 | 37.9 | 1.0 | 0.0 | 0.605 | 0.005 | 2.53 | 4.51 |
+| local | equal:4 | 0.00 | 63.8 | 4.4 | 0.0 | 0.935 | 0.022 | 1.83 | 3.23 |
+| local | equal:3 | 0.00 | 70.3 | 5.8 | 0.0 | 0.952 | 0.022 | 1.66 | 2.73 |
+| local | equal:2 | 0.00 | 87.4 | 8.3 | 0.0 | 0.965 | 0.022 | 1.49 | 2.37 |
+| local | every | 0.00 | 123.1 | 16.1 | 0.0 | 0.973 | 0.028 | 1.30 | 1.87 |
+| local | opt | 0.25 | 69.3 | 5.3 | 0.0 | 0.938 | 0.013 | 1.71 | 2.93 |
+| local | opt | 1.00 | 91.7 | 10.2 | 0.0 | 0.970 | 0.013 | 1.47 | 2.28 |
+| local | opt | 4.00 | 106.6 | 12.7 | 0.0 | 0.975 | 0.015 | 1.39 | 2.07 |
+| local | opt | 16.00 | 108.5 | 13.0 | 0.0 | 0.975 | 0.015 | 1.38 | 2.06 |
+| auto | single | 0.00 | 38.8 | 1.0 | 0.1 | 0.607 | 0.005 | 2.52 | 4.55 |
+| auto | equal:4 | 0.00 | 68.2 | 4.4 | 0.0 | 0.935 | 0.022 | 1.83 | 3.23 |
+| auto | equal:3 | 0.00 | 76.1 | 5.8 | 0.0 | 0.952 | 0.022 | 1.66 | 2.73 |
+| auto | equal:2 | 0.00 | 95.7 | 8.3 | 0.0 | 0.965 | 0.022 | 1.49 | 2.37 |
+| auto | every | 0.00 | 139.2 | 16.1 | 0.0 | 0.973 | 0.028 | 1.30 | 1.87 |
+| auto | opt | 0.25 | 72.5 | 5.0 | 0.0 | 0.932 | 0.015 | 1.73 | 2.99 |
+| auto | opt | 1.00 | 97.4 | 9.4 | 0.1 | 0.965 | 0.015 | 1.50 | 2.35 |
+| auto | opt | 4.00 | 119.7 | 12.4 | 0.3 | 0.978 | 0.015 | 1.40 | 2.12 |
+| auto | opt | 16.00 | 123.6 | 12.8 | 0.5 | 0.980 | 0.015 | 1.39 | 2.08 |
+
+### Across noise levels (prior local)
+
+| Scheme | beta | slip/miss/drift | Bits | Arrive | False accept | Energy (arrived) | Worst (arrived) |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| single | 0.00 | 0/0/0 | 37.9 | 1.000 | 0.000 | 1.00 | 1.00 |
+| equal:3 | 0.00 | 0/0/0 | 70.3 | 1.000 | 0.000 | 1.00 | 1.00 |
+| every | 0.00 | 0/0/0 | 123.1 | 1.000 | 0.000 | 1.00 | 1.00 |
+| opt | 4.00 | 0/0/0 | 106.6 | 1.000 | 0.000 | 1.00 | 1.00 |
+| single | 0.00 | 0.02/0.02/0 | 37.9 | 0.927 | 0.000 | 1.84 | 4.32 |
+| equal:3 | 0.00 | 0.02/0.02/0 | 70.3 | 0.995 | 0.005 | 1.26 | 2.06 |
+| every | 0.00 | 0.02/0.02/0 | 123.1 | 0.987 | 0.013 | 1.12 | 1.53 |
+| opt | 4.00 | 0.02/0.02/0 | 106.6 | 0.995 | 0.005 | 1.15 | 1.65 |
+| single | 0.00 | 0.05/0.05/0 | 37.9 | 0.605 | 0.005 | 2.53 | 4.51 |
+| equal:3 | 0.00 | 0.05/0.05/0 | 70.3 | 0.952 | 0.022 | 1.66 | 2.73 |
+| every | 0.00 | 0.05/0.05/0 | 123.1 | 0.973 | 0.028 | 1.30 | 1.87 |
+| opt | 4.00 | 0.05/0.05/0 | 106.6 | 0.975 | 0.015 | 1.39 | 2.07 |
+| single | 0.00 | 0.05/0.05/0.02 | 37.9 | 0.605 | 0.005 | 2.53 | 4.51 |
+| equal:3 | 0.00 | 0.05/0.05/0.02 | 70.3 | 0.952 | 0.022 | 1.66 | 2.73 |
+| every | 0.00 | 0.05/0.05/0.02 | 123.1 | 0.973 | 0.028 | 1.30 | 1.87 |
+| opt | 4.00 | 0.05/0.05/0.02 | 106.6 | 0.975 | 0.015 | 1.39 | 2.07 |
+| single | 0.00 | 0.1/0.1/0 | 37.9 | 0.180 | 0.007 | 2.63 | 3.77 |
+| equal:3 | 0.00 | 0.1/0.1/0 | 70.3 | 0.750 | 0.042 | 2.49 | 3.93 |
+| every | 0.00 | 0.1/0.1/0 | 123.1 | 0.918 | 0.062 | 1.72 | 2.54 |
+| opt | 4.00 | 0.1/0.1/0 | 106.6 | 0.895 | 0.037 | 1.87 | 2.83 |
+
+### Paired tests, main condition, prior local (Wilcoxon, Holm over 7 tests)
+
+| Comparison | Canvases | Median A | Median B | p (Holm) |
+| --- | --- | --- | --- | --- |
+| worst (arrived): single vs every | 20 | 4.51 | 1.87 | 0.0000 |
+| worst (arrived): single vs equal:3 | 20 | 4.51 | 2.73 | 0.0000 |
+| worst (arrived): equal:3 vs opt(beta=1) | 20 | 2.73 | 2.28 | 0.0000 |
+| bits: equal:3 vs opt(beta=1) | 20 | 70.33 | 91.70 | 0.0000 |
+| worst (arrived): equal:2 vs opt(beta=4) | 20 | 2.37 | 2.07 | 0.0000 |
+| bits: equal:2 vs opt(beta=4) | 20 | 87.45 | 106.56 | 0.0000 |
+| arrive: single vs every | 20 | 0.60 | 0.97 | 0.0000 |
+
+## E6 Heading drift (slip 0.05, miss 0.05), 128x128
+
+| prior | scheme | beta | drift | Bits | Arrive | False accept | Energy (arrived) | Worst (arrived) |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| goal | equal:3 | 0.00 | 0 | 66.2 | 0.970 | 0.010 | 1.74 | 3.36 |
+| goal | equal:3 | 0.00 | 0.02 | 66.2 | 0.950 | 0.015 | 1.85 | 3.44 |
+| goal | equal:3 | 0.00 | 0.05 | 66.2 | 0.915 | 0.015 | 1.93 | 3.71 |
+| goal | equal:3 | 0.00 | 0.10 | 66.2 | 0.860 | 0.025 | 2.09 | 3.90 |
+| goal | equal:3 | 0.00 | 0.20 | 66.2 | 0.800 | 0.020 | 2.34 | 4.14 |
+| goal | every | 0.00 | 0 | 144.5 | 0.995 | 0.005 | 1.33 | 2.10 |
+| goal | every | 0.00 | 0.02 | 144.5 | 0.995 | 0.005 | 1.33 | 2.10 |
+| goal | every | 0.00 | 0.05 | 144.5 | 0.995 | 0.005 | 1.33 | 2.10 |
+| goal | every | 0.00 | 0.10 | 144.5 | 0.995 | 0.005 | 1.33 | 2.10 |
+| goal | every | 0.00 | 0.20 | 144.5 | 0.995 | 0.005 | 1.33 | 2.10 |
+| goal | opt | 4.00 | 0 | 104.9 | 0.980 | 0.000 | 1.51 | 2.80 |
+| goal | opt | 4.00 | 0.02 | 104.9 | 0.970 | 0.005 | 1.54 | 2.75 |
+| goal | opt | 4.00 | 0.05 | 104.9 | 0.970 | 0.010 | 1.57 | 2.84 |
+| goal | opt | 4.00 | 0.10 | 104.9 | 0.955 | 0.010 | 1.60 | 2.89 |
+| goal | opt | 4.00 | 0.20 | 104.9 | 0.920 | 0.010 | 1.67 | 2.96 |
+| local | equal:3 | 0.00 | 0 | 43.4 | 0.975 | 0.015 | 1.77 | 3.47 |
+| local | equal:3 | 0.00 | 0.02 | 43.4 | 0.975 | 0.015 | 1.77 | 3.47 |
+| local | equal:3 | 0.00 | 0.05 | 43.4 | 0.975 | 0.015 | 1.77 | 3.47 |
+| local | equal:3 | 0.00 | 0.10 | 43.4 | 0.975 | 0.015 | 1.77 | 3.47 |
+| local | equal:3 | 0.00 | 0.20 | 43.4 | 0.975 | 0.015 | 1.77 | 3.47 |
+| local | every | 0.00 | 0 | 74.1 | 0.995 | 0.005 | 1.33 | 2.10 |
+| local | every | 0.00 | 0.02 | 74.1 | 0.995 | 0.005 | 1.33 | 2.10 |
+| local | every | 0.00 | 0.05 | 74.1 | 0.995 | 0.005 | 1.33 | 2.10 |
+| local | every | 0.00 | 0.10 | 74.1 | 0.995 | 0.005 | 1.33 | 2.10 |
+| local | every | 0.00 | 0.20 | 74.1 | 0.995 | 0.005 | 1.33 | 2.10 |
+| local | opt | 4.00 | 0 | 65.9 | 0.990 | 0.005 | 1.42 | 2.40 |
+| local | opt | 4.00 | 0.02 | 65.9 | 0.990 | 0.005 | 1.42 | 2.40 |
+| local | opt | 4.00 | 0.05 | 65.9 | 0.990 | 0.005 | 1.42 | 2.40 |
+| local | opt | 4.00 | 0.10 | 65.9 | 0.990 | 0.005 | 1.42 | 2.40 |
+| local | opt | 4.00 | 0.20 | 65.9 | 0.990 | 0.005 | 1.42 | 2.40 |
+
+## E7 Checkpoint-check design (prior local, slip 0.05, miss 0.05), 128x128
+
+| check_level | check_hash_bits | scheme | beta | Bits | Arrive | False accept | Energy (arrived) | Worst (arrived) |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 0 | 0 | equal:3 | 0.00 | 21.9 | 0.445 | 0.555 | 1.09 | 1.33 |
+| 0 | 0 | every | 0.00 | 16.0 | 0.435 | 0.570 | 1.03 | 1.08 |
+| 0 | 0 | opt | 4.00 | 21.7 | 0.475 | 0.525 | 1.12 | 1.45 |
+| 0 | 0 | single | 0.00 | 21.2 | 0.560 | 0.405 | 1.56 | 2.67 |
+| 1 | 4 | equal:3 | 0.00 | 36.2 | 0.750 | 0.255 | 1.47 | 2.50 |
+| 1 | 4 | every | 0.00 | 54.7 | 0.660 | 0.340 | 1.14 | 1.47 |
+| 1 | 4 | opt | 4.00 | 44.7 | 0.725 | 0.270 | 1.32 | 2.09 |
+| 1 | 4 | single | 0.00 | 25.2 | 0.785 | 0.050 | 2.44 | 5.56 |
+| 1 | 6 | equal:3 | 0.00 | 43.4 | 0.750 | 0.255 | 1.48 | 2.62 |
+| 1 | 6 | every | 0.00 | 74.1 | 0.660 | 0.340 | 1.14 | 1.47 |
+| 1 | 6 | opt | 4.00 | 56.3 | 0.730 | 0.265 | 1.32 | 2.07 |
+| 1 | 6 | single | 0.00 | 27.2 | 0.790 | 0.050 | 2.45 | 5.56 |
+| 2 | 12 | equal:3 | 0.00 | 65.1 | 0.980 | 0.000 | 1.78 | 3.49 |
+| 2 | 12 | every | 0.00 | 132.9 | 1.000 | 0.000 | 1.33 | 2.11 |
+| 2 | 12 | opt | 4.00 | 102.6 | 0.990 | 0.000 | 1.48 | 2.63 |
+| 2 | 12 | single | 0.00 | 33.2 | 0.810 | 0.000 | 2.57 | 5.92 |
+| 2 | 3 | equal:3 | 0.00 | 32.6 | 0.885 | 0.110 | 1.67 | 3.21 |
+| 2 | 3 | every | 0.00 | 45.0 | 0.890 | 0.110 | 1.29 | 2.01 |
+| 2 | 3 | opt | 4.00 | 41.3 | 0.905 | 0.090 | 1.40 | 2.39 |
+| 2 | 3 | single | 0.00 | 24.2 | 0.780 | 0.080 | 2.39 | 5.54 |
+| 2 | 4 | equal:3 | 0.00 | 36.2 | 0.930 | 0.055 | 1.73 | 3.37 |
+| 2 | 4 | every | 0.00 | 54.7 | 0.950 | 0.050 | 1.31 | 2.04 |
+| 2 | 4 | opt | 4.00 | 49.9 | 0.955 | 0.040 | 1.38 | 2.35 |
+| 2 | 4 | single | 0.00 | 25.2 | 0.800 | 0.040 | 2.48 | 5.77 |
+| 2 | 6 | equal:3 | 0.00 | 43.4 | 0.975 | 0.015 | 1.77 | 3.47 |
+| 2 | 6 | every | 0.00 | 74.1 | 0.995 | 0.005 | 1.33 | 2.10 |
+| 2 | 6 | opt | 4.00 | 65.9 | 0.990 | 0.005 | 1.42 | 2.40 |
+| 2 | 6 | single | 0.00 | 27.2 | 0.810 | 0.010 | 2.54 | 5.96 |
+| 2 | 8 | equal:3 | 0.00 | 50.7 | 0.980 | 0.000 | 1.78 | 3.48 |
+| 2 | 8 | every | 0.00 | 93.7 | 1.000 | 0.000 | 1.33 | 2.11 |
+| 2 | 8 | opt | 4.00 | 80.2 | 0.995 | 0.000 | 1.43 | 2.52 |
+| 2 | 8 | single | 0.00 | 29.2 | 0.810 | 0.000 | 2.57 | 5.96 |
+| 3 | 12 | equal:3 | 0.00 | 65.1 | 0.945 | 0.040 | 1.73 | 3.37 |
+| 3 | 12 | every | 0.00 | 132.9 | 0.905 | 0.095 | 1.29 | 1.96 |
+| 3 | 12 | opt | 4.00 | 98.5 | 0.925 | 0.065 | 1.47 | 2.53 |
+| 3 | 12 | single | 0.00 | 33.2 | 0.810 | 0.010 | 2.54 | 5.77 |
+| 3 | 6 | equal:3 | 0.00 | 43.4 | 0.935 | 0.040 | 1.73 | 3.34 |
+| 3 | 6 | every | 0.00 | 74.1 | 0.900 | 0.100 | 1.28 | 1.95 |
+| 3 | 6 | opt | 4.00 | 63.4 | 0.925 | 0.070 | 1.40 | 2.35 |
+| 3 | 6 | single | 0.00 | 27.2 | 0.805 | 0.020 | 2.54 | 5.77 |
+
+## E8 Guide settings for the optimiser (prior local, test noise 0.05/0.05), 128x128
+
+| nominal | sim_M | scheme | beta | Bits | Arrive | False accept | Energy (arrived) | Worst (arrived) |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 0.01 | 12 | opt | 1.00 | 39.5 | 0.920 | 0.010 | 1.99 | 4.22 |
+| 0.01 | 12 | opt | 16.00 | 44.8 | 0.940 | 0.010 | 1.89 | 4.07 |
+| 0.01 | 12 | opt | 4.00 | 44.0 | 0.940 | 0.010 | 1.90 | 4.00 |
+| 0.01 | 24 | opt | 1.00 | 42.2 | 0.930 | 0.010 | 1.90 | 4.08 |
+| 0.01 | 24 | opt | 16.00 | 55.1 | 0.960 | 0.015 | 1.65 | 3.29 |
+| 0.01 | 24 | opt | 4.00 | 53.4 | 0.960 | 0.020 | 1.66 | 3.38 |
+| 0.01 | 48 | opt | 1.00 | 42.0 | 0.940 | 0.010 | 1.86 | 3.83 |
+| 0.01 | 48 | opt | 16.00 | 60.3 | 0.970 | 0.010 | 1.50 | 2.68 |
+| 0.01 | 48 | opt | 4.00 | 52.3 | 0.960 | 0.015 | 1.62 | 3.15 |
+| 0.03 | 12 | opt | 1.00 | 48.5 | 0.960 | 0.010 | 1.75 | 3.53 |
+| 0.03 | 12 | opt | 16.00 | 56.6 | 0.965 | 0.010 | 1.59 | 3.09 |
+| 0.03 | 12 | opt | 4.00 | 55.7 | 0.970 | 0.010 | 1.61 | 3.07 |
+| 0.03 | 24 | opt | 1.00 | 53.2 | 0.960 | 0.010 | 1.61 | 3.01 |
+| 0.03 | 24 | opt | 16.00 | 63.3 | 0.980 | 0.000 | 1.44 | 2.57 |
+| 0.03 | 24 | opt | 4.00 | 62.3 | 0.980 | 0.010 | 1.48 | 2.65 |
+| 0.03 | 48 | opt | 1.00 | 54.3 | 0.970 | 0.010 | 1.59 | 2.99 |
+| 0.03 | 48 | opt | 16.00 | 67.8 | 0.990 | 0.010 | 1.39 | 2.34 |
+| 0.03 | 48 | opt | 4.00 | 65.9 | 0.990 | 0.005 | 1.42 | 2.40 |
+| 0.05 | 12 | opt | 1.00 | 55.3 | 0.960 | 0.015 | 1.63 | 3.05 |
+| 0.05 | 12 | opt | 16.00 | 60.4 | 0.980 | 0.010 | 1.52 | 2.81 |
+| 0.05 | 12 | opt | 4.00 | 58.8 | 0.975 | 0.010 | 1.53 | 2.86 |
+| 0.05 | 24 | opt | 1.00 | 58.1 | 0.970 | 0.010 | 1.48 | 2.66 |
+| 0.05 | 24 | opt | 16.00 | 66.2 | 0.990 | 0.000 | 1.38 | 2.36 |
+| 0.05 | 24 | opt | 4.00 | 65.4 | 0.990 | 0.000 | 1.40 | 2.41 |
+| 0.05 | 48 | opt | 1.00 | 63.2 | 0.990 | 0.000 | 1.43 | 2.43 |
+| 0.05 | 48 | opt | 16.00 | 68.6 | 0.990 | 0.010 | 1.36 | 2.28 |
+| 0.05 | 48 | opt | 4.00 | 67.9 | 0.990 | 0.010 | 1.36 | 2.26 |
+| 0.08 | 12 | opt | 1.00 | 59.3 | 0.970 | 0.010 | 1.48 | 2.59 |
+| 0.08 | 12 | opt | 16.00 | 65.1 | 0.980 | 0.005 | 1.44 | 2.42 |
+| 0.08 | 12 | opt | 4.00 | 64.6 | 0.980 | 0.005 | 1.43 | 2.43 |
+| 0.08 | 24 | opt | 1.00 | 65.2 | 0.980 | 0.010 | 1.42 | 2.47 |
+| 0.08 | 24 | opt | 16.00 | 69.1 | 0.990 | 0.010 | 1.39 | 2.32 |
+| 0.08 | 24 | opt | 4.00 | 68.7 | 0.990 | 0.010 | 1.39 | 2.38 |
+| 0.08 | 48 | opt | 1.00 | 68.5 | 0.990 | 0.010 | 1.38 | 2.29 |
+| 0.08 | 48 | opt | 16.00 | 71.7 | 0.990 | 0.010 | 1.35 | 2.21 |
+| 0.08 | 48 | opt | 4.00 | 71.3 | 0.990 | 0.010 | 1.35 | 2.28 |
+
+## E9 Segment-level coding: separator vs learned length code vs segment patterns (prior local), 128x128
+
+| seg_code | p_slip | scheme | beta | Bits | Arrive | False accept | Energy (arrived) | Worst (arrived) |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| len | 0 | equal:3 | 0.00 | 41.5 | 1.000 | 0.000 | 1.00 | 1.00 |
+| len | 0 | every | 0.00 | 70.1 | 1.000 | 0.000 | 1.00 | 1.00 |
+| len | 0 | opt | 1.00 | 52.0 | 1.000 | 0.000 | 1.00 | 1.00 |
+| len | 0 | opt | 4.00 | 62.3 | 1.000 | 0.000 | 1.00 | 1.00 |
+| len | 0.05 | equal:3 | 0.00 | 41.5 | 0.975 | 0.010 | 1.64 | 3.09 |
+| len | 0.05 | every | 0.00 | 70.1 | 0.987 | 0.013 | 1.29 | 2.01 |
+| len | 0.05 | opt | 1.00 | 52.0 | 0.980 | 0.010 | 1.51 | 2.71 |
+| len | 0.05 | opt | 4.00 | 62.3 | 0.985 | 0.010 | 1.37 | 2.31 |
+| len+pat | 0 | equal:3 | 0.00 | 41.5 | 1.000 | 0.000 | 1.00 | 1.00 |
+| len+pat | 0 | every | 0.00 | 70.1 | 1.000 | 0.000 | 1.00 | 1.00 |
+| len+pat | 0 | opt | 1.00 | 52.0 | 1.000 | 0.000 | 1.00 | 1.00 |
+| len+pat | 0 | opt | 4.00 | 62.3 | 1.000 | 0.000 | 1.00 | 1.00 |
+| len+pat | 0.05 | equal:3 | 0.00 | 41.5 | 0.975 | 0.010 | 1.64 | 3.09 |
+| len+pat | 0.05 | every | 0.00 | 70.1 | 0.987 | 0.013 | 1.29 | 2.01 |
+| len+pat | 0.05 | opt | 1.00 | 52.0 | 0.980 | 0.010 | 1.51 | 2.71 |
+| len+pat | 0.05 | opt | 4.00 | 62.3 | 0.985 | 0.010 | 1.37 | 2.31 |
+| sep | 0 | equal:3 | 0.00 | 37.8 | 1.000 | 0.000 | 1.00 | 1.00 |
+| sep | 0 | every | 0.00 | 83.4 | 1.000 | 0.000 | 1.00 | 1.00 |
+| sep | 0 | opt | 1.00 | 45.3 | 1.000 | 0.000 | 1.00 | 1.00 |
+| sep | 0 | opt | 4.00 | 67.4 | 1.000 | 0.000 | 1.00 | 1.00 |
+| sep | 0.05 | equal:3 | 0.00 | 37.8 | 0.975 | 0.010 | 1.64 | 3.09 |
+| sep | 0.05 | every | 0.00 | 83.4 | 0.987 | 0.013 | 1.29 | 2.01 |
+| sep | 0.05 | opt | 1.00 | 45.3 | 0.970 | 0.010 | 1.58 | 2.97 |
+| sep | 0.05 | opt | 4.00 | 67.4 | 0.985 | 0.010 | 1.40 | 2.38 |
+
+## E9 Segment-level coding: separator vs learned length code vs segment patterns (prior local), 256x256
+
+| seg_code | p_slip | scheme | beta | Bits | Arrive | False accept | Energy (arrived) | Worst (arrived) |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| len | 0 | equal:3 | 0.00 | 74.1 | 1.000 | 0.000 | 1.00 | 1.00 |
+| len | 0 | every | 0.00 | 131.3 | 1.000 | 0.000 | 1.00 | 1.00 |
+| len | 0 | opt | 1.00 | 100.8 | 1.000 | 0.000 | 1.00 | 1.00 |
+| len | 0 | opt | 4.00 | 114.7 | 1.000 | 0.000 | 1.00 | 1.00 |
+| len | 0.05 | equal:3 | 0.00 | 74.1 | 0.943 | 0.025 | 1.66 | 2.74 |
+| len | 0.05 | every | 0.00 | 131.3 | 0.965 | 0.035 | 1.31 | 1.86 |
+| len | 0.05 | opt | 1.00 | 100.8 | 0.960 | 0.018 | 1.46 | 2.22 |
+| len | 0.05 | opt | 4.00 | 114.7 | 0.965 | 0.022 | 1.38 | 2.01 |
+| len+pat | 0 | equal:3 | 0.00 | 74.1 | 1.000 | 0.000 | 1.00 | 1.00 |
+| len+pat | 0 | every | 0.00 | 131.3 | 1.000 | 0.000 | 1.00 | 1.00 |
+| len+pat | 0 | opt | 1.00 | 100.8 | 1.000 | 0.000 | 1.00 | 1.00 |
+| len+pat | 0 | opt | 4.00 | 114.7 | 1.000 | 0.000 | 1.00 | 1.00 |
+| len+pat | 0.05 | equal:3 | 0.00 | 74.1 | 0.943 | 0.025 | 1.66 | 2.74 |
+| len+pat | 0.05 | every | 0.00 | 131.3 | 0.965 | 0.035 | 1.31 | 1.86 |
+| len+pat | 0.05 | opt | 1.00 | 100.8 | 0.960 | 0.018 | 1.46 | 2.22 |
+| len+pat | 0.05 | opt | 4.00 | 114.7 | 0.965 | 0.022 | 1.38 | 2.01 |
+| sep | 0 | equal:3 | 0.00 | 66.7 | 1.000 | 0.000 | 1.00 | 1.00 |
+| sep | 0 | every | 0.00 | 156.3 | 1.000 | 0.000 | 1.00 | 1.00 |
+| sep | 0 | opt | 1.00 | 89.5 | 1.000 | 0.000 | 1.00 | 1.00 |
+| sep | 0 | opt | 4.00 | 124.8 | 1.000 | 0.000 | 1.00 | 1.00 |
+| sep | 0.05 | equal:3 | 0.00 | 66.7 | 0.943 | 0.025 | 1.66 | 2.74 |
+| sep | 0.05 | every | 0.00 | 156.3 | 0.965 | 0.035 | 1.31 | 1.86 |
+| sep | 0.05 | opt | 1.00 | 89.5 | 0.955 | 0.010 | 1.52 | 2.45 |
+| sep | 0.05 | opt | 4.00 | 124.8 | 0.965 | 0.020 | 1.38 | 2.08 |
+
+## E4 Vocabulary size, 128x128 (bits per destination, minimum-bits plan)
+
+| V target | V achieved | Median bits |
+| --- | --- | --- |
+| 6 | 6 | 28.0 |
+| 16 | 6 | 28.0 |
+| 64 | 6 | 28.0 |
+| 256 | 6 | 28.0 |
+
+## E4 Vocabulary size, 256x256 (bits per destination, minimum-bits plan)
+
+| V target | V achieved | Median bits |
+| --- | --- | --- |
+| 6 | 6 | 39.6 |
+| 16 | 6 | 39.6 |
+| 64 | 6 | 39.6 |
+| 256 | 6 | 39.6 |
+
+## E4 Leave-one-family-out, 128x128
+
+| Held-out family | Prior trained in family (bits) | Prior trained without it (bits) | Change |
+| --- | --- | --- | --- |
+| floodplain | 29.1 | 28.9 | -0.8% |
+| hills | 25.4 | 25.4 | 0.1% |
+| mesa | 29.3 | 29.1 | -0.4% |
+| ridges | 28.2 | 28.2 | -0.1% |
+| valley | 27.2 | 27.1 | -0.4% |
+
+## E4 Leave-one-family-out, 256x256
+
+| Held-out family | Prior trained in family (bits) | Prior trained without it (bits) | Change |
+| --- | --- | --- | --- |
+| floodplain | 40.2 | 39.9 | -0.9% |
+| hills | 36.4 | 36.3 | -0.3% |
+| mesa | 39.8 | 39.6 | -0.7% |
+| ridges | 39.6 | 39.4 | -0.6% |
+| valley | 40.8 | 40.6 | -0.6% |
+
+## E5 Storage, 128x128 (all nodes of a canvas as destinations from one home)
+
+| Encoding | Median destinations per KB |
+| --- | --- |
+| learned_prior | 507.3 |
+| turn_by_turn | 505.0 |
+| waypoints | 282.4 |
+| step_list | 159.3 |
+| step_list_lzma_joint | 115.3 |
+
+One-time shared prior (ranker weights + vocabularies): 803 bits (0.10 KB).
+
+## E5 Storage, 256x256 (all nodes of a canvas as destinations from one home)
+
+| Encoding | Median destinations per KB |
+| --- | --- |
+| learned_prior | 451.8 |
+| turn_by_turn | 450.8 |
+| waypoints | 247.7 |
+| step_list | 140.0 |
+| step_list_lzma_joint | 108.8 |
+
+One-time shared prior (ranker weights + vocabularies): 803 bits (0.10 KB).
+
+## Figures
+
+- fig_frontier_128.png
+- fig_frontier_256.png
+- fig_check_128.png
+
+Main study finished 04-12-2026  3:17:55.66 
+20 test canvases, 10 pairs each, 10 seeds, 8 jobs
+  canvas 1/20 done
+  canvas 2/20 done
+  canvas 3/20 done
+  canvas 4/20 done
+  canvas 5/20 done
+  canvas 6/20 done
+  canvas 7/20 done
+  canvas 8/20 done
+  canvas 9/20 done
+  canvas 10/20 done
+  canvas 11/20 done
+  canvas 12/20 done
+  canvas 13/20 done
+  canvas 14/20 done
+  canvas 15/20 done
+  canvas 16/20 done
+  canvas 17/20 done
+  canvas 18/20 done
+  canvas 19/20 done
+  canvas 20/20 done
+# False-accept diagnostic, check level 2 (6-bit checksum), 128x128 (20 canvases, 10 pairs, 10 seeds)
+
+'checksum' = the robot's real check; 'oracle' = accept only the true checkpoint node (perfect check).
+Undetected wrong arrivals = of segment attempts that ended on a wrong node, the share the checksum accepted.
+
+| Scheme | beta | slip/miss | drift | Check | Walks | Arrive | Failed: false accept | Failed: retries | Walks with any false accept | Mean energy ratio | Worst ratio | Undetected wrong arrivals |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| single | 0.00 | 0.02 | 0.0 | checksum | 2000 | 0.966 | 0.004 | 0.030 | 0.004 | 1.99 | 10.86 | 0.016 |
+| single | 0.00 | 0.02 | 0.0 | oracle | 2000 | 0.971 | 0.000 | 0.029 | 0.000 | 1.98 | 10.86 | 0.000 |
+| equal:3 | 0.00 | 0.02 | 0.0 | checksum | 2000 | 0.992 | 0.008 | 0.000 | 0.008 | 1.33 | 6.67 | 0.020 |
+| equal:3 | 0.00 | 0.02 | 0.0 | oracle | 2000 | 0.999 | 0.000 | 0.002 | 0.000 | 1.33 | 6.67 | 0.000 |
+| every | 0.00 | 0.02 | 0.0 | checksum | 2000 | 0.993 | 0.007 | 0.000 | 0.007 | 1.13 | 3.78 | 0.016 |
+| every | 0.00 | 0.02 | 0.0 | oracle | 2000 | 1.000 | 0.000 | 0.000 | 0.000 | 1.13 | 3.78 | 0.000 |
+| opt | 1.00 | 0.02 | 0.0 | checksum | 2000 | 0.996 | 0.004 | 0.001 | 0.004 | 1.29 | 5.27 | 0.010 |
+| opt | 1.00 | 0.02 | 0.0 | oracle | 2000 | 0.998 | 0.000 | 0.002 | 0.000 | 1.29 | 5.27 | 0.000 |
+| opt | 4.00 | 0.02 | 0.0 | checksum | 2000 | 0.997 | 0.004 | 0.000 | 0.004 | 1.22 | 4.88 | 0.008 |
+| opt | 4.00 | 0.02 | 0.0 | oracle | 2000 | 0.999 | 0.000 | 0.002 | 0.000 | 1.22 | 4.88 | 0.000 |
+| single | 0.00 | 0.05 | 0.0 | checksum | 2000 | 0.791 | 0.011 | 0.198 | 0.011 | 3.31 | 12.18 | 0.018 |
+| single | 0.00 | 0.05 | 0.0 | oracle | 2000 | 0.804 | 0.000 | 0.196 | 0.000 | 3.29 | 12.18 | 0.000 |
+| equal:3 | 0.00 | 0.05 | 0.0 | checksum | 2000 | 0.955 | 0.017 | 0.029 | 0.017 | 1.80 | 7.06 | 0.017 |
+| equal:3 | 0.00 | 0.05 | 0.0 | oracle | 2000 | 0.969 | 0.000 | 0.031 | 0.000 | 1.80 | 7.06 | 0.000 |
+| every | 0.00 | 0.05 | 0.0 | checksum | 2000 | 0.977 | 0.023 | 0.001 | 0.023 | 1.31 | 5.43 | 0.023 |
+| every | 0.00 | 0.05 | 0.0 | oracle | 2000 | 0.999 | 0.000 | 0.002 | 0.000 | 1.32 | 4.55 | 0.000 |
+| opt | 1.00 | 0.05 | 0.0 | checksum | 2000 | 0.952 | 0.017 | 0.031 | 0.017 | 1.70 | 8.31 | 0.018 |
+| opt | 1.00 | 0.05 | 0.0 | oracle | 2000 | 0.968 | 0.000 | 0.032 | 0.000 | 1.69 | 8.31 | 0.000 |
+| opt | 4.00 | 0.05 | 0.0 | checksum | 2000 | 0.971 | 0.019 | 0.011 | 0.019 | 1.49 | 6.65 | 0.018 |
+| opt | 4.00 | 0.05 | 0.0 | oracle | 2000 | 0.988 | 0.000 | 0.013 | 0.000 | 1.49 | 6.65 | 0.000 |
+| single | 0.00 | 0.05 | 0.02 | checksum | 2000 | 0.785 | 0.011 | 0.204 | 0.011 | 3.33 | 12.18 | 0.018 |
+| single | 0.00 | 0.05 | 0.02 | oracle | 2000 | 0.798 | 0.000 | 0.202 | 0.000 | 3.31 | 12.18 | 0.000 |
+| equal:3 | 0.00 | 0.05 | 0.02 | checksum | 2000 | 0.955 | 0.017 | 0.029 | 0.017 | 1.80 | 7.06 | 0.017 |
+| equal:3 | 0.00 | 0.05 | 0.02 | oracle | 2000 | 0.969 | 0.000 | 0.031 | 0.000 | 1.80 | 7.06 | 0.000 |
+| every | 0.00 | 0.05 | 0.02 | checksum | 2000 | 0.977 | 0.023 | 0.001 | 0.023 | 1.31 | 5.43 | 0.023 |
+| every | 0.00 | 0.05 | 0.02 | oracle | 2000 | 0.999 | 0.000 | 0.002 | 0.000 | 1.32 | 4.55 | 0.000 |
+| opt | 1.00 | 0.05 | 0.02 | checksum | 2000 | 0.952 | 0.017 | 0.032 | 0.017 | 1.70 | 8.31 | 0.018 |
+| opt | 1.00 | 0.05 | 0.02 | oracle | 2000 | 0.967 | 0.000 | 0.033 | 0.000 | 1.70 | 8.31 | 0.000 |
+| opt | 4.00 | 0.05 | 0.02 | checksum | 2000 | 0.970 | 0.019 | 0.011 | 0.019 | 1.49 | 6.65 | 0.018 |
+| opt | 4.00 | 0.05 | 0.02 | oracle | 2000 | 0.987 | 0.000 | 0.013 | 0.000 | 1.49 | 6.65 | 0.000 |
+
+rows -> results_v4\diag_false_accept_128_check2k6.csv
+Finished 04-12-2026  3:19:00.60 
+
+
+------------------------------------------------------------------------------
+
+               Total    Copied   Skipped  Mismatch    FAILED    Extras
+    Dirs :         4         4         0         0         0         0
+   Files :       175        55       120         0         0         0
+   Bytes :  160.55 m   39.86 m  120.69 m         0         0         0
+   Times :   0:00:00   0:00:00                       0:00:00   0:00:00
+
+
+   Speed :           194416330 Bytes/sec.
+   Speed :           11124.591 MegaBytes/min.
+   Ended : 04 December 2026 03:19:00
+
+Hibernating at 04-12-2026  3:35:00.20 

@@ -7,6 +7,6 @@ call "%~dp0_env.bat" || exit /b 1
 echo.
 echo === Interactive viewer (canvases, trails, routes, checkpoints) (interactive) ===
 echo.
-"%PY%" gui.py --prior data/results_v3/prior_128.json
+"%PY%" gui.py --prior data/results_v4/prior_128.json
 if errorlevel 1 ( echo. & echo FAILED - see the messages above. ) else ( echo. & echo Finished. Output: a window )
 pause

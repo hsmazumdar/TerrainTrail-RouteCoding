@@ -2,8 +2,8 @@
 
 If you use this code or data, please cite:
 
-Patel K, Mazumdar HS (2026) Learning Short, Unique, Hierarchical Route Descriptions for Mapless Robots on Natural
-Terrain. Manuscript submitted for publication.
+Patel K, Mazumdar HS (2026) Mapless Robotic Navigation as a Noisy Communication Channel: Compact Route Coding and
+Trace-Based Error Detection. Manuscript submitted for publication.
 
 Code and data: https://github.com/hsmazumdar/TerrainTrail-RouteCoding
 

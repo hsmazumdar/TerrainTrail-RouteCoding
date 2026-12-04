@@ -15,6 +15,13 @@ import random
 import numpy as np
 
 LOCAL_COLS = [2, 3, 4, 5, 6, 7, 8]
+
+# Which branch features the robot may use (reviewer point: a mapless robot cannot know a branch's full length or
+# mean effort before walking it).
+#   'full'  : v3 features - log length of the whole edge and its mean effort per cell
+#   'local' : only what is sensed at the fork - turn, grade of the first LOOK cells, same-grade flag, and the mean
+#             effort of the first LOOK cells; the edge-length feature is held constant (0)
+FEATS = "full"
 GOAL_COLS = list(range(9))
 
 
@@ -30,9 +37,15 @@ def branch_features(cv, node, ein, outs, bearing=None):
         else:
             a = 0.0
         g = branch_grade(cv, node, eid)
-        L = len(cv.edges[eid].cells)
-        F.append([a, a * a, abs(turn), g == 0, g == 1, g == 2, g == g_now, math.log1p(L),
-                  cv.edge_cost_from(eid, node) / (L + 1)])
+        if FEATS == "local":
+            from .nav import LOOK
+            near = cv.edge_cells_from(eid, node)[:LOOK]
+            eff = float(np.mean([cv.effort[y, x] for x, y in near])) if near else 0.0
+            F.append([a, a * a, abs(turn), g == 0, g == 1, g == 2, g == g_now, 0.0, eff])
+        else:
+            L = len(cv.edges[eid].cells)
+            F.append([a, a * a, abs(turn), g == 0, g == 1, g == 2, g == g_now, math.log1p(L),
+                      cv.edge_cost_from(eid, node) / (L + 1)])
     return np.array(F, float)
 
 
