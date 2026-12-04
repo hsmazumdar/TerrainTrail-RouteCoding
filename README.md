@@ -33,6 +33,23 @@ with trails along drainage lines and ridge crests.
 | `data/results_v3/` | Full study results used in the paper: per-route CSVs, trained priors, summary, figures |
 | `data/results_v3/paper_assets/` | Paper figures (Fig1-Fig5) and tables (Table1-Table6) |
 
+## For reviewers: one-click launchers
+
+The `launchers/` folder holds ready-made scripts: double-click the `.bat` file on Windows, or run
+`sh launchers/<name>.sh` on Linux and macOS. The first launcher you run creates a private Python environment in `.venv`
+and installs the four packages (needs Python 3.10+ and internet, about a minute); nothing is installed system-wide.
+
+| Launcher | What it does | Time | Output |
+| --- | --- | --- | --- |
+| `1_check_paper_tables` | Rebuilds every table in the paper from the published per-route results in `data/results_v3` | < 1 min | `data/results_v3/tables/` |
+| `2_demo_one_route` | Plans and codes one route, then lets the noisy robot walk it under three checkpoint schemes | < 1 min | `demo/` (opens the picture) |
+| `3_quick_rerun` | Small end-to-end rerun of experiments E1-E9 (3 canvases per family, 128 x 128); close to, not identical with, the paper | 1-3 min | `results_pilot/summary.md` |
+| `4_viewer` | Interactive viewer: terrains, trail network, routes, checkpoints | interactive | window |
+| `5_full_study` | The full study from fixed seeds, both sizes, plus the false-accept diagnostic and the tables; resumable | about 2 h with 8 cores | `results_rerun/` (should match `data/results_v3`) |
+
+Suggested order: 1 (checks that the paper's numbers follow from the data), 2 (shows the method on one route),
+3 (shows the pipeline runs end to end), then 5 if you want a full independent reproduction.
+
 ## Requirements
 
 Python 3.10+ with numpy, scipy, matplotlib and pandas (`pip install -r requirements.txt`); tkinter for the viewer.

@@ -3,3 +3,5 @@ __pycache__/
 /results*/
 *.pkl
 data/results_v3/tables/
+.venv/
+/demo/
