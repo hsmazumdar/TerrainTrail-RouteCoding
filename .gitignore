@@ -1,0 +1,5 @@
+__pycache__/
+*.pyc
+/results*/
+*.pkl
+data/results_v3/tables/

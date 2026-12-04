@@ -1,0 +1,11 @@
+record,k_bits,bits,arrive,false_accept
+no check,0,19.614,0.448,0.56
+turns only,4,45.401,0.703,0.293
+turns only,6,58.516,0.7,0.295
+turns + stretch lengths (final),3,39.194,0.892,0.097
+turns + stretch lengths (final),4,46.261,0.948,0.045
+turns + stretch lengths (final),6,60.464,0.98,0.01
+turns + stretch lengths (final),8,73.447,0.993,0.0
+turns + stretch lengths (final),12,98.591,0.99,0.0
+turns + coarse lengths,6,59.785,0.917,0.075
+turns + coarse lengths,12,98.221,0.922,0.067

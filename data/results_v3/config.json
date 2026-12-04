@@ -1,0 +1,25 @@
+{
+ "out": "results_v3",
+ "sizes": [
+  128,
+  256
+ ],
+ "per_family": 12,
+ "pairs": 100,
+ "rel_pairs": 20,
+ "seeds": 10,
+ "sim_M": 48,
+ "train_routes": 60,
+ "jobs": 8,
+ "families": [
+  "valley",
+  "ridges",
+  "mesa",
+  "hills",
+  "floodplain"
+ ],
+ "force": false,
+ "check_level": 2,
+ "check_hash_bits": 6,
+ "sweep_pairs": 10
+}

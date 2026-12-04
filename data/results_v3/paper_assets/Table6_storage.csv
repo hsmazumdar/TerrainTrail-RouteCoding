@@ -1,0 +1,11 @@
+size,encoding,destinations_per_KB
+128,proposed,507.7
+128,turn-by-turn,505.0
+128,waypoints,282.4
+128,step list,159.3
+128,step list + LZMA (joint),115.3
+256,proposed,451.9
+256,turn-by-turn,450.8
+256,waypoints,247.7
+256,step list,140.0
+256,step list + LZMA (joint),108.8

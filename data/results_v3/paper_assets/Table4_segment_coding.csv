@@ -1,0 +1,9 @@
+size,scheme,separator_bits,length_code_bits,length_plus_patterns_bits,median_change_pct,wilcoxon_p
+128,every 3 forks,37.5,41.2,41.2,10.4,1.9e-06
+128,optimiser beta = 1,44.7,51.7,51.7,15.5,1.9e-06
+128,optimiser beta = 4,67.7,62.0,62.0,-6.4,1.9e-06
+128,every fork,83.1,69.9,69.9,-15.9,1.9e-06
+256,every 3 forks,66.4,73.8,73.8,10.8,1.9e-06
+256,optimiser beta = 1,89.5,98.1,98.1,10.8,1.9e-06
+256,optimiser beta = 4,124.6,114.5,114.5,-8.8,1.9e-06
+256,every fork,155.8,130.9,130.9,-15.9,1.9e-06

@@ -1,0 +1,11 @@
+size,held_out_family,bits_held_out,bits_in_family
+128,floodplain,28.6,28.9
+128,hills,25.4,25.4
+128,mesa,29.1,29.1
+128,ridges,28.1,28.1
+128,valley,27.4,27.3
+256,floodplain,40.0,40.3
+256,hills,36.0,36.1
+256,mesa,38.9,39.3
+256,ridges,39.2,39.4
+256,valley,39.6,39.8

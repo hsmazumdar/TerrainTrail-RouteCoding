@@ -1,0 +1,13 @@
+size,encoding,median_bits,ratio_to_proposed
+128,proposed (learned ranker),10.4,1.0
+128,turn-by-turn (uniform),10.7,1.04
+128,turn phrases (v2),15.7,1.52
+128,waypoint list,133.8,13.02
+128,step list,360.4,34.77
+128,step list + LZMA,489.4,47.7
+256,proposed (learned ranker),17.6,1.0
+256,turn-by-turn (uniform),18.6,1.03
+256,turn phrases (v2),26.7,1.5
+256,waypoint list,271.2,15.08
+256,step list,789.4,43.36
+256,step list + LZMA,783.6,44.37
